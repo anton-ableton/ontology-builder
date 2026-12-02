@@ -5,7 +5,7 @@ const envPath = fileURLToPath(new URL('../../../.env', import.meta.url))
 if (existsSync(envPath)) process.loadEnvFile(envPath)
 export function settings(
   env = process.env,
-  provider = env.LLM_PROVIDER || 'ollama'
+  provider = env.LLM_PROVIDER || 'gigachat'
 ) {
   if (provider === 'ollama')
     return {
@@ -34,10 +34,15 @@ export function settings(
     key: env.OPENROUTER_API_KEY
   }
 }
+export class OutputLimitError extends Error {
+  constructor() {
+    super('Модель достигла предела длины ответа.')
+  }
+}
 export async function generateJSON(
   messages,
   schema,
-  { config = settings(), request = fetch, onModel } = {}
+  { config = settings(), request = fetch, onModel, maxTokens } = {}
 ) {
   const local = config.provider === 'ollama'
   if (!local && !config.key)
@@ -58,14 +63,17 @@ export async function generateJSON(
       }
     : {
         temperature: 0,
-        max_tokens: 1200,
+        max_tokens: maxTokens ?? 4096,
+        ...(config.model === 'nvidia/nemotron-3.5-super-vl:free'
+          ? { reasoning: { effort: 'none' } }
+          : {}),
         response_format: { type: 'json_object' }
       }
   let r
   try {
     r =
       config.provider === 'gigachat'
-        ? await gigaCompletion(config, messages, schema, request)
+        ? await gigaCompletion(config, messages, schema, request, maxTokens)
         : await request(config.endpoint, {
             method: 'POST',
             headers,
@@ -102,6 +110,10 @@ export async function generateJSON(
   const content = local
     ? data.message?.content
     : data.choices?.[0]?.message?.content
+  if ((local ? data.done_reason : data.choices?.[0]?.finish_reason) === 'length')
+    throw new OutputLimitError()
+  if (typeof content !== 'string' || !content.trim())
+    throw Error('Модель вернула пустой ответ. Повторите запрос.')
   try {
     return JSON.parse(content)
   } catch {

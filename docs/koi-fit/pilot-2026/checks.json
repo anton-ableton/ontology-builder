@@ -1,0 +1,133 @@
+{
+  "pdf": {
+    "text": "Распределение на дисциплины по выбору\nСтуденты 1-го курса магистратуры (профили ИИиDS и ТРПС) не позднее\n04 октября 2026 г. должны заполнить индивидуальный учебный план",
+    "ocr": "Распределение на дисциплины по выбору\nСтуденты 1-го курса магистратуры (профили ИИиО5 и ТРПС) не позднее\n04 октября 2026 г. должны заполнить индивидуальный учебный план",
+    "readable": true,
+    "ocrDate": true
+  },
+  "originalPdf": true,
+  "ontology": {
+    "files": 2,
+    "classes": 1,
+    "relations": 0,
+    "progress": [
+      "chunk",
+      "chunk",
+      "result"
+    ]
+  },
+  "cards": [
+    {
+      "id": "oop2018",
+      "checks": [
+        [
+          "Д1",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "id": "research",
+      "checks": [
+        [
+          "П1",
+          "unknown"
+        ],
+        [
+          "П2",
+          "unknown"
+        ],
+        [
+          "П3",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "id": "examiner",
+      "checks": [
+        [
+          "Д1",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "id": "choice2025",
+      "checks": [
+        [
+          "И1",
+          "unknown"
+        ],
+        [
+          "И2",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "id": "choice2026",
+      "checks": [
+        [
+          "И1",
+          "unknown"
+        ],
+        [
+          "И2",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "id": "thesis2022",
+      "checks": [
+        [
+          "В1",
+          "unknown"
+        ],
+        [
+          "В2",
+          "unknown"
+        ],
+        [
+          "В3",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "id": "noassignment",
+      "checks": [
+        [
+          "У1",
+          "unknown"
+        ],
+        [
+          "У2",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "id": "assessmentDuty",
+      "checks": [
+        [
+          "У1",
+          "pass"
+        ],
+        [
+          "У2",
+          "unknown"
+        ]
+      ]
+    }
+  ],
+  "electivesBoundaries": true,
+  "scenario": true,
+  "browser": {
+    "navigation": true,
+    "manualEdit": true,
+    "saveImportReload": true,
+    "compareAndAccept": true
+  }
+}

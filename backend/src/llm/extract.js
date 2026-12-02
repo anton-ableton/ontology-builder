@@ -49,7 +49,8 @@ export async function propose(mod, source, generate = generateJSON) {
         throw Error()
       const quote = lines[x.sentence - 1],
         rawValue = x.value.trim()
-      if (!quote || !quote.includes(rawValue)) throw Error()
+      if (!quote || !rawValue || !quote.includes(rawValue)) throw Error()
+      if (/^\d+$/.test(rawValue) && !new RegExp('(?<!\\d)' + rawValue + '(?!\\d)').test(quote)) throw Error()
       // In labelled records the source explicitly identifies the role; use that
       // label to disambiguate e.g. a supervisor from a student.
       const header = quote.split(/[:—]/u)[0].trim().toLowerCase()
@@ -74,16 +75,18 @@ export async function propose(mod, source, generate = generateJSON) {
       validateFacts(mod, { [key]: value })
       if (
         f.type === 'entity' &&
-        (value === quote.replace(/[.!?]+$/u, '') ||
+        ((['Student', 'Teacher'].includes(f.class) && value === quote.replace(/[.!?]+$/u, '')) ||
           value.toLowerCase().startsWith(f.label.toLowerCase() + ' '))
       )
         throw Error()
       if (value.toLowerCase() === f.label.toLowerCase()) throw Error()
+      const deadlineOnly = /не позднее|крайний срок|срок (?:сдачи|подачи|представления)|долж(?:ен|на|ны)\s/iu.test(quote)
+        && !/(?:фактически|досрочно)\s+(?:подан|сдан)|(?:подан|сдан|представлен)[аоы]?\s+(?:«?\d)/iu.test(quote)
       if (
-        f.actualEvent &&
+        f.actualEvent && (deadlineOnly ||
         /запланир|планирует|предстоит|не состоял|не сдан|не представлен|ожидается/iu.test(
           quote
-        )
+        ))
       )
         throw Error()
       if (!items.some((y) => y.key === key && y.value === value))

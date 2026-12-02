@@ -46,7 +46,7 @@ export default function Assistant({
             '.'}
       </p>
       <label>
-        Взять текст из PDF (первые четыре страницы)
+        Взять текст из PDF (первые четыре страницы, сканы распознаются локально)
         <input
           type="file"
           accept=".pdf"

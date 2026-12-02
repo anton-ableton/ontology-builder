@@ -1,0 +1,569 @@
+[
+  {
+    "id": "schedule202611_d886b3b44c98b016",
+    "teacher": "palchunov",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26201",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26201"
+  },
+  {
+    "id": "schedule202611_af1a9c2002ef43a3",
+    "teacher": "palchunov",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26201",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26201"
+  },
+  {
+    "id": "schedule202611_7f36e01ff39606ad",
+    "teacher": "palchunov",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26202",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26202"
+  },
+  {
+    "id": "schedule202611_ce1ccc0981e1effa",
+    "teacher": "palchunov",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26203",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26203"
+  },
+  {
+    "id": "schedule202611_21c9c85bc7edc97e",
+    "teacher": "palchunov",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26204",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26204"
+  },
+  {
+    "id": "schedule202611_5c339f55ab5eb0a8",
+    "teacher": "palchunov",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26205",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26205"
+  },
+  {
+    "id": "schedule202611_5c2a4d390c93dfa6",
+    "teacher": "palchunov",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26206",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26206"
+  },
+  {
+    "id": "schedule202611_94d5ee6d52d4d1ec",
+    "teacher": "palchunov",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26207",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26207"
+  },
+  {
+    "id": "schedule202611_117957a9451eecf5",
+    "teacher": "palchunov",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26208",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26208"
+  },
+  {
+    "id": "schedule202611_d0de422fa29bf08a",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25201",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25201"
+  },
+  {
+    "id": "schedule202611_34f481e43ea33f36",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25202",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25202"
+  },
+  {
+    "id": "schedule202611_29b61ded140d9589",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25203",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25203"
+  },
+  {
+    "id": "schedule202611_eab555287f8a42a2",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25204",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25204"
+  },
+  {
+    "id": "schedule202611_29a6c18f7f3d8f91",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25205",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25205"
+  },
+  {
+    "id": "schedule202611_4af271ced450872c",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25206",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25206"
+  },
+  {
+    "id": "schedule202611_6ed02952b8c28309",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25207",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25207"
+  },
+  {
+    "id": "schedule202611_946dd21023ab475a",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25208",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25208"
+  },
+  {
+    "id": "schedule202611_4eff491af6eeef6b",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25209",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25209"
+  },
+  {
+    "id": "schedule202611_6e5ce2ae7d5d278c",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25210",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25210"
+  },
+  {
+    "id": "schedule202611_7fd5ee90583db852",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25211",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25211"
+  },
+  {
+    "id": "schedule202611_4d613a067c03796f",
+    "teacher": "rylov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25212",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25212"
+  },
+  {
+    "id": "schedule202611_b88a7e315b00f838",
+    "teacher": "savostyanov",
+    "discipline": "Когнитивная психология",
+    "group": "24201",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/24201"
+  },
+  {
+    "id": "schedule202611_158f6a065e7be53b",
+    "teacher": "savostyanov",
+    "discipline": "Когнитивная психология",
+    "group": "24202",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/24202"
+  },
+  {
+    "id": "schedule202611_fd55a935cc1928b9",
+    "teacher": "savostyanov",
+    "discipline": "Когнитивная психология",
+    "group": "24203",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/24203"
+  },
+  {
+    "id": "schedule202611_a9acc1e0b841b9c1",
+    "teacher": "savostyanov",
+    "discipline": "Когнитивная психология",
+    "group": "24204",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/24204"
+  },
+  {
+    "id": "schedule202611_104ae8ee1218c3c4",
+    "teacher": "savostyanov",
+    "discipline": "Когнитивная психология",
+    "group": "24205",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/24205"
+  },
+  {
+    "id": "schedule202611_2ae6defb014094ca",
+    "teacher": "savostyanov",
+    "discipline": "Когнитивная психология",
+    "group": "24206",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/24206"
+  },
+  {
+    "id": "schedule202611_97b69aba4abc7df5",
+    "teacher": "savostyanov",
+    "discipline": "Когнитивная психология",
+    "group": "24207",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/24207"
+  },
+  {
+    "id": "schedule202611_5ab967c1f9b38766",
+    "teacher": "savostyanov",
+    "discipline": "Когнитивная психология",
+    "group": "24208",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/24208"
+  },
+  {
+    "id": "schedule202611_2556483463cb5bd8",
+    "teacher": "savostyanov",
+    "discipline": "Когнитивная психология",
+    "group": "24209",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/24209"
+  },
+  {
+    "id": "schedule202611_434b3bf147901507",
+    "teacher": "tregubov",
+    "discipline": "Основы объектно-ориентированного программирования",
+    "group": "25211",
+    "lesson": "лабораторное занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/5e516170-af21-11e7-81d3-005056af65d6",
+    "groupUrl": "https://table.nsu.ru/group/25211"
+  },
+  {
+    "id": "schedule202611_ff1f24a92fcd7224",
+    "teacher": "yakhyaeva",
+    "discipline": "Анализ алгоритмов",
+    "group": "26221",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26221"
+  },
+  {
+    "id": "schedule202611_c6e7a216b9fb8251",
+    "teacher": "yakhyaeva",
+    "discipline": "Анализ алгоритмов",
+    "group": "26224",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26224"
+  },
+  {
+    "id": "schedule202611_265abd2f92d68a57",
+    "teacher": "yakhyaeva",
+    "discipline": "Анализ алгоритмов",
+    "group": "26224",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26224"
+  },
+  {
+    "id": "schedule202611_2a454da8c6e55ffe",
+    "teacher": "yakhyaeva",
+    "discipline": "Анализ алгоритмов",
+    "group": "26225",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26225"
+  },
+  {
+    "id": "schedule202611_4f589169c02f02eb",
+    "teacher": "yakhyaeva",
+    "discipline": "Анализ алгоритмов",
+    "group": "26225",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26225"
+  },
+  {
+    "id": "schedule202611_13d603685ed6a751",
+    "teacher": "yakhyaeva",
+    "discipline": "Интеллектуальные системы",
+    "group": "25221",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25221"
+  },
+  {
+    "id": "schedule202611_4b614278330f4042",
+    "teacher": "yakhyaeva",
+    "discipline": "Интеллектуальные системы",
+    "group": "25222",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25222"
+  },
+  {
+    "id": "schedule202611_0cc8ba992a4d7be4",
+    "teacher": "yakhyaeva",
+    "discipline": "Интеллектуальные системы",
+    "group": "25223",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25223"
+  },
+  {
+    "id": "schedule202611_3e1ad065110fcbca",
+    "teacher": "yakhyaeva",
+    "discipline": "Интеллектуальные системы",
+    "group": "25224",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25224"
+  },
+  {
+    "id": "schedule202611_018699c755a26ef7",
+    "teacher": "yakhyaeva",
+    "discipline": "Интеллектуальные системы",
+    "group": "25225",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25225"
+  },
+  {
+    "id": "schedule202611_d9aa379454ea3afd",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25201",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25201"
+  },
+  {
+    "id": "schedule202611_eb1d1a65460f0a69",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25202",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25202"
+  },
+  {
+    "id": "schedule202611_baf9c7a85e652e57",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25202",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25202"
+  },
+  {
+    "id": "schedule202611_b90859376b0d8890",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25203",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25203"
+  },
+  {
+    "id": "schedule202611_ca9c5c93ac681f4f",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25203",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25203"
+  },
+  {
+    "id": "schedule202611_f79fd82a5ee7f962",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25204",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25204"
+  },
+  {
+    "id": "schedule202611_60c4ea979fc40a7b",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25205",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25205"
+  },
+  {
+    "id": "schedule202611_bcd374719951b892",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25206",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25206"
+  },
+  {
+    "id": "schedule202611_bb1fc60b667d3c25",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25207",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25207"
+  },
+  {
+    "id": "schedule202611_058112710d4559af",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25208",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25208"
+  },
+  {
+    "id": "schedule202611_c554c1af25fc7330",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25209",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25209"
+  },
+  {
+    "id": "schedule202611_2677159593a2b133",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25210",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25210"
+  },
+  {
+    "id": "schedule202611_1468555cf847082c",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25211",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25211"
+  },
+  {
+    "id": "schedule202611_68c9fdf2867315c2",
+    "teacher": "yakhyaeva",
+    "discipline": "Логические основы программирования",
+    "group": "25212",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25212"
+  },
+  {
+    "id": "schedule202611_47467558dd23ed76",
+    "teacher": "yakhyaeva",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26205",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26205"
+  },
+  {
+    "id": "schedule202611_d6105a722680f490",
+    "teacher": "yakhyaeva",
+    "discipline": "Математическая логика и теория алгоритмов",
+    "group": "26206",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/26206"
+  },
+  {
+    "id": "schedule202611_0acae71a51f1ad31",
+    "teacher": "yakhyaeva",
+    "discipline": "Нечёткие модели и теория мягких вычислений",
+    "group": "25221",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25221"
+  },
+  {
+    "id": "schedule202611_10874c231836e491",
+    "teacher": "yakhyaeva",
+    "discipline": "Нечёткие модели и теория мягких вычислений",
+    "group": "25221",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25221"
+  },
+  {
+    "id": "schedule202611_38c04f90d8dcd640",
+    "teacher": "yakhyaeva",
+    "discipline": "Нечёткие модели и теория мягких вычислений",
+    "group": "25222",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25222"
+  },
+  {
+    "id": "schedule202611_c8b7d6733edf7317",
+    "teacher": "yakhyaeva",
+    "discipline": "Нечёткие модели и теория мягких вычислений",
+    "group": "25222",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25222"
+  },
+  {
+    "id": "schedule202611_b03af730ca58cd3f",
+    "teacher": "yakhyaeva",
+    "discipline": "Нечёткие модели и теория мягких вычислений",
+    "group": "25223",
+    "lesson": "лекция",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25223"
+  },
+  {
+    "id": "schedule202611_5acabe44bbd16071",
+    "teacher": "yakhyaeva",
+    "discipline": "Нечёткие модели и теория мягких вычислений",
+    "group": "25223",
+    "lesson": "практическое занятие",
+    "teacherUrl": "https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a",
+    "groupUrl": "https://table.nsu.ru/group/25223"
+  }
+]

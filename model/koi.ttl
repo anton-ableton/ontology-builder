@@ -21,10 +21,15 @@
 :Document a owl:Class ; rdfs:label "Документ"@ru .
 :Stage a owl:Class ; rdfs:label "Этап работы"@ru .
 :Resource a owl:Class ; rdfs:label "Ресурс"@ru .
+:ElectiveSelection a owl:Class ; rdfs:label "Выбор дисциплин"@ru .
+:DisciplineList a owl:Class ; rdfs:label "Перечень дисциплин"@ru .
+:PracticeKind a owl:Class ; rdfs:label "Вид практики"@ru .
+:PracticeType a owl:Class ; rdfs:label "Тип практики"@ru .
 :Practice rdfs:subClassOf :AcademicProcess .
 :Thesis rdfs:subClassOf :AcademicProcess .
 :CourseOffering rdfs:subClassOf :AcademicProcess .
 :TeachingAssignment rdfs:subClassOf :AcademicProcess .
+:ElectiveSelection rdfs:subClassOf :AcademicProcess .
 :hasStudent a owl:ObjectProperty ; rdfs:range :Student .
 :hasSupervisor a owl:ObjectProperty ; rdfs:range :Teacher .
 :supervisorExplicitlyAbsent a owl:DatatypeProperty ; rdfs:range xsd:boolean .
@@ -32,6 +37,8 @@
 :reportDueOn a owl:DatatypeProperty ; rdfs:range xsd:date .
 :reportSubmittedOn a owl:DatatypeProperty ; rdfs:range xsd:date .
 :defendedOn a owl:DatatypeProperty ; rdfs:range xsd:date .
+:practiceKind a owl:ObjectProperty ; rdfs:range :PracticeKind .
+:practiceType a owl:ObjectProperty ; rdfs:range :PracticeType .
 :hasStage a owl:ObjectProperty ; rdfs:range :Stage .
 :hasDocument a owl:ObjectProperty ; rdfs:range :Document .
 :thesisTextExplicitlyMissing a owl:DatatypeProperty ; rdfs:range xsd:boolean .
@@ -46,11 +53,18 @@
 :hasTask a owl:ObjectProperty ; rdfs:range :Task .
 :hasOutcome a owl:ObjectProperty ; rdfs:range :Outcome .
 :hasAssessment a owl:ObjectProperty ; rdfs:range :Assessment .
+:programAuthor a owl:ObjectProperty ; rdfs:range :Teacher .
+:assessedBy a owl:ObjectProperty ; rdfs:range :Teacher .
 :assignedTo a owl:ObjectProperty ; rdfs:range :Teacher .
 :assigneeExplicitlyAbsent a owl:DatatypeProperty ; rdfs:range xsd:boolean .
 :usesResource a owl:ObjectProperty ; rdfs:range :Resource .
 :startsOn a owl:DatatypeProperty ; rdfs:range xsd:date .
 :endsOn a owl:DatatypeProperty ; rdfs:range xsd:date .
+:assignedTask a owl:ObjectProperty ; rdfs:range :Task .
+:selectionDueOn a owl:DatatypeProperty ; rdfs:range xsd:date .
+:selectionSubmittedOn a owl:DatatypeProperty ; rdfs:range xsd:date .
+:offeredOptions a owl:ObjectProperty ; rdfs:range :DisciplineList .
+:rankedOptions a owl:ObjectProperty ; rdfs:range :DisciplineList .
 @prefix k: <https://example.org/department/koi#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -64,18 +78,27 @@
 :inRole a owl:ObjectProperty ; rdfs:range :Role .
 :onBehalfOf a owl:ObjectProperty ; rdfs:range :Organization .
 :inDepartment a owl:ObjectProperty ; rdfs:range :Department .
+k:kogabaev a :Teacher ; rdfs:label "Н. Т. Когабаев"@ru .
+k:naydanov a :Teacher ; rdfs:label "Ч. А. Найданов"@ru .
 k:palchunov a :Teacher ; rdfs:label "Д. Е. Пальчунов"@ru .
 k:yakhyaeva a :Teacher ; rdfs:label "Г. Э. Яхъяева"@ru .
 k:rylov a :Teacher ; rdfs:label "В. Ю. Рылов"@ru .
+k:savostyanov a :Teacher ; rdfs:label "А. Н. Савостьянов"@ru .
+k:tregubov a :Teacher ; rdfs:label "А. С. Трегубов"@ru .
+k:vlasovVN a :Teacher ; rdfs:label "В. Н. Власов"@ru .
+k:zagoruiko a :Teacher ; rdfs:label "Н. Г. Загоруйко"@ru .
 k:nsu a :Organization ; rdfs:label "Новосибирский государственный университет"@ru .
 k:koi a :Department ; rdfs:label "Кафедра общей информатики ФИТ НГУ"@ru .
+k:dmim a :Department ; rdfs:label "Кафедра дискретной математики и информатики ММФ НГУ"@ru .
 k:sobolev a :Organization ; rdfs:label "Институт математики им. С. Л. Соболева СО РАН"@ru .
 k:author a :Role ; rdfs:label "Автор программы"@ru .
 k:lecturer a :Role ; rdfs:label "Лектор курса"@ru .
+k:examiner a :Role ; rdfs:label "Проводит аттестацию"@ru .
 k:teacher a :Role ; rdfs:label "Преподаватель группы"@ru .
 k:universitySupervisor a :Role ; rdfs:label "Руководитель от НГУ"@ru .
 k:hostSupervisor a :Role ; rdfs:label "Руководитель от организации"@ru .
 k:thesisSupervisor a :Role ; rdfs:label "Руководитель ВКР"@ru .
+k:thesisCoSupervisor a :Role ; rdfs:label "Соруководитель ВКР"@ru .
 k:chair a :Role ; rdfs:label "Заведующий кафедрой на титуле"@ru .
 k:logic a :Discipline ; rdfs:label "Прикладная логика"@ru ; :inDepartment k:koi ; dct:source k:logic_source .
 k:logic_source a :Document ; rdfs:label "Проект программы дисциплины"@ru ; dct:date "2012"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/mag/program/2012-2014/PL.pdf> ; dct:description "с. 1–2"@ru .
@@ -92,6 +115,15 @@ k:java :hasLesson k:java_lesson .
 k:java_assessment a :Assessment ; rdfs:label "Экзамен"@ru .
 k:java :hasAssessment k:java_assessment .
 [] a rdf:Statement ; rdf:subject k:java ; rdf:predicate :hasAssessment ; rdf:object k:java_assessment ; dct:source k:java_source .
+k:itTrends a :Discipline ; rdfs:label "Современные тенденции развития информационных технологий"@ru ; :inDepartment k:koi ; dct:source k:itTrends_source .
+k:itTrends_source a :Document ; rdfs:label "Рабочая программа дисциплины"@ru ; dct:date "2015"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/mag/OOP/4_RPD/TRPS/_TRPS_OD3_rpd.pdf> ; dct:description "с. 1–2, разработчик программы"@ru .
+k:itTrends_author a :Participation ; :inProcess k:itTrends ; :inRole k:author ; :onBehalfOf k:koi ; :participant k:savostyanov ; dct:source k:itTrends_source .
+k:itTrends_assessment a :Assessment ; rdfs:label "Устный экзамен"@ru .
+k:itTrends :hasAssessment k:itTrends_assessment .
+[] a rdf:Statement ; rdf:subject k:itTrends ; rdf:predicate :hasAssessment ; rdf:object k:itTrends_assessment ; dct:source k:itTrends_source .
+k:cloudService a :Discipline ; rdfs:label "Создание ИТ-сервиса в облачной инфраструктуре"@ru ; :inDepartment k:koi ; dct:source k:cloudService_source .
+k:cloudService_source a :Document ; rdfs:label "Каталог факультативов НГУ"@ru ; dct:identifier <https://education.nsu.ru/additional-courses/it/> ; dct:description "описание курса, раздел об аттестации"@ru .
+k:cloudService_examiner a :Participation ; :inProcess k:cloudService ; :inRole k:examiner ; :onBehalfOf k:koi ; :participant k:tregubov ; dct:source k:cloudService_source .
 k:practice2018 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН"@ru ; :inDepartment k:koi ; dct:source k:practice2018_source .
 k:practice2018_source a :Document ; rdfs:label "Приказ о направлении на практику"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_uch_bak_280918.pdf> ; dct:description "п. 2, строка об ИМ СО РАН"@ru .
 k:practice2018_universitySupervisor a :Participation ; :inProcess k:practice2018 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:practice2018_source .
@@ -108,3 +140,1195 @@ k:thesis2022 :thesisDueOn "2022-05-20"^^xsd:date .
 k:programmingLogic a :Discipline ; rdfs:label "Логические основы программирования"@ru ; :inDepartment k:koi ; dct:source k:programmingLogic_source .
 k:programmingLogic_source a :Document ; rdfs:label "Сообщение НГУ о хакатоне «Тезис Чёрча»"@ru ; dct:date "2025"^^xsd:gYear ; dct:identifier <https://t.me/s/nsuniversity/7114> ; dct:description "абзац о лекторах"@ru .
 k:programmingLogic_lecturer a :Participation ; :inProcess k:programmingLogic ; :inRole k:lecturer ; :onBehalfOf k:koi ; :participant k:yakhyaeva ; dct:source k:programmingLogic_source .
+k:thesisNazarov2025 a :Thesis ; rdfs:label "Проектирование и разработка клиентской части для программной системы автоматизации бизнес-процессов кафедры"@ru ; :inDepartment k:koi ; dct:creator "Назаров Антон Константинович"@ru ; dct:source k:thesisNazarov2025_source .
+k:thesisNazarov2025_source a :Document ; rdfs:label "Бакалаврская ВКР А. К. Назарова и задание"@ru ; dct:date "2025"^^xsd:gYear ; dct:identifier <urn:sha256:4ea5c32e57d7dd12a082677fe32170e92f8ac76905d3552ff3bbdab72aaa8730> ; dct:description "с. 1 — роли, с. 2 — срок сдачи"@ru .
+k:thesisNazarov2025_thesisSupervisor a :Participation ; :inProcess k:thesisNazarov2025 ; :inRole k:thesisSupervisor ; :onBehalfOf k:dmim ; :participant k:kogabaev ; dct:source k:thesisNazarov2025_source .
+k:thesisNazarov2025_thesisCoSupervisor a :Participation ; :inProcess k:thesisNazarov2025 ; :inRole k:thesisCoSupervisor ; :onBehalfOf k:koi ; :participant k:naydanov ; dct:source k:thesisNazarov2025_source .
+k:thesisNazarov2025_chair a :Participation ; :inProcess k:thesisNazarov2025 ; :inRole k:chair ; :onBehalfOf k:koi ; :participant k:palchunov ; dct:source k:thesisNazarov2025_source .
+k:thesisNazarov2025_document a :Document ; rdfs:label "Text_NazarovAK.pdf"@ru .
+k:thesisNazarov2025 :hasDocument k:thesisNazarov2025_document .
+[] a rdf:Statement ; rdf:subject k:thesisNazarov2025 ; rdf:predicate :hasDocument ; rdf:object k:thesisNazarov2025_document ; dct:source k:thesisNazarov2025_source .
+k:thesisNazarov2025 :thesisDueOn "2025-05-20"^^xsd:date .
+[] a rdf:Statement ; rdf:subject k:thesisNazarov2025 ; rdf:predicate :thesisDueOn ; rdf:object "2025-05-20"^^xsd:date ; dct:source k:thesisNazarov2025_source .
+k:schedule202611_d886b3b44c98b016 a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26201 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_d886b3b44c98b016_source .
+k:schedule202611_d886b3b44c98b016_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a> ; dct:description "Группа 26201, снимок 12.11.2026"@ru .
+k:schedule202611_d886b3b44c98b016 dct:source <https://table.nsu.ru/group/26201> .
+<https://table.nsu.ru/group/26201> a :Document ; rdfs:label "Расписание группы 26201"@ru .
+k:schedule202611_d886b3b44c98b016_teacher a :Participation ; :inProcess k:schedule202611_d886b3b44c98b016 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:schedule202611_d886b3b44c98b016_source ; dct:source <https://table.nsu.ru/group/26201> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_d886b3b44c98b016 :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d886b3b44c98b016 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_d886b3b44c98b016_source .
+k:group_2026_bd3e51401e8ca124ed72f1e2 a :Group ; rdfs:label "26201"@ru .
+k:schedule202611_d886b3b44c98b016 :forGroup k:group_2026_bd3e51401e8ca124ed72f1e2 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d886b3b44c98b016 ; rdf:predicate :forGroup ; rdf:object k:group_2026_bd3e51401e8ca124ed72f1e2 ; dct:source k:schedule202611_d886b3b44c98b016_source .
+k:schedule202611_d886b3b44c98b016_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_d886b3b44c98b016 :hasLesson k:schedule202611_d886b3b44c98b016_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d886b3b44c98b016 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_d886b3b44c98b016_lesson ; dct:source k:schedule202611_d886b3b44c98b016_source .
+k:schedule202611_af1a9c2002ef43a3 a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26201 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_af1a9c2002ef43a3_source .
+k:schedule202611_af1a9c2002ef43a3_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a> ; dct:description "Группа 26201, снимок 12.11.2026"@ru .
+k:schedule202611_af1a9c2002ef43a3 dct:source <https://table.nsu.ru/group/26201> .
+<https://table.nsu.ru/group/26201> a :Document ; rdfs:label "Расписание группы 26201"@ru .
+k:schedule202611_af1a9c2002ef43a3_teacher a :Participation ; :inProcess k:schedule202611_af1a9c2002ef43a3 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:schedule202611_af1a9c2002ef43a3_source ; dct:source <https://table.nsu.ru/group/26201> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_af1a9c2002ef43a3 :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_af1a9c2002ef43a3 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_af1a9c2002ef43a3_source .
+k:group_2026_bd3e51401e8ca124ed72f1e2 a :Group ; rdfs:label "26201"@ru .
+k:schedule202611_af1a9c2002ef43a3 :forGroup k:group_2026_bd3e51401e8ca124ed72f1e2 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_af1a9c2002ef43a3 ; rdf:predicate :forGroup ; rdf:object k:group_2026_bd3e51401e8ca124ed72f1e2 ; dct:source k:schedule202611_af1a9c2002ef43a3_source .
+k:schedule202611_af1a9c2002ef43a3_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_af1a9c2002ef43a3 :hasLesson k:schedule202611_af1a9c2002ef43a3_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_af1a9c2002ef43a3 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_af1a9c2002ef43a3_lesson ; dct:source k:schedule202611_af1a9c2002ef43a3_source .
+k:schedule202611_7f36e01ff39606ad a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26202 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_7f36e01ff39606ad_source .
+k:schedule202611_7f36e01ff39606ad_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a> ; dct:description "Группа 26202, снимок 12.11.2026"@ru .
+k:schedule202611_7f36e01ff39606ad dct:source <https://table.nsu.ru/group/26202> .
+<https://table.nsu.ru/group/26202> a :Document ; rdfs:label "Расписание группы 26202"@ru .
+k:schedule202611_7f36e01ff39606ad_teacher a :Participation ; :inProcess k:schedule202611_7f36e01ff39606ad ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:schedule202611_7f36e01ff39606ad_source ; dct:source <https://table.nsu.ru/group/26202> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_7f36e01ff39606ad :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_7f36e01ff39606ad ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_7f36e01ff39606ad_source .
+k:group_2026_7ab2e0d40c613688d6044cbe a :Group ; rdfs:label "26202"@ru .
+k:schedule202611_7f36e01ff39606ad :forGroup k:group_2026_7ab2e0d40c613688d6044cbe .
+[] a rdf:Statement ; rdf:subject k:schedule202611_7f36e01ff39606ad ; rdf:predicate :forGroup ; rdf:object k:group_2026_7ab2e0d40c613688d6044cbe ; dct:source k:schedule202611_7f36e01ff39606ad_source .
+k:schedule202611_7f36e01ff39606ad_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_7f36e01ff39606ad :hasLesson k:schedule202611_7f36e01ff39606ad_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_7f36e01ff39606ad ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_7f36e01ff39606ad_lesson ; dct:source k:schedule202611_7f36e01ff39606ad_source .
+k:schedule202611_ce1ccc0981e1effa a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26203 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_ce1ccc0981e1effa_source .
+k:schedule202611_ce1ccc0981e1effa_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a> ; dct:description "Группа 26203, снимок 12.11.2026"@ru .
+k:schedule202611_ce1ccc0981e1effa dct:source <https://table.nsu.ru/group/26203> .
+<https://table.nsu.ru/group/26203> a :Document ; rdfs:label "Расписание группы 26203"@ru .
+k:schedule202611_ce1ccc0981e1effa_teacher a :Participation ; :inProcess k:schedule202611_ce1ccc0981e1effa ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:schedule202611_ce1ccc0981e1effa_source ; dct:source <https://table.nsu.ru/group/26203> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_ce1ccc0981e1effa :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_ce1ccc0981e1effa ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_ce1ccc0981e1effa_source .
+k:group_2026_dcb9ed7b183923840d61bbb9 a :Group ; rdfs:label "26203"@ru .
+k:schedule202611_ce1ccc0981e1effa :forGroup k:group_2026_dcb9ed7b183923840d61bbb9 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_ce1ccc0981e1effa ; rdf:predicate :forGroup ; rdf:object k:group_2026_dcb9ed7b183923840d61bbb9 ; dct:source k:schedule202611_ce1ccc0981e1effa_source .
+k:schedule202611_ce1ccc0981e1effa_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_ce1ccc0981e1effa :hasLesson k:schedule202611_ce1ccc0981e1effa_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_ce1ccc0981e1effa ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_ce1ccc0981e1effa_lesson ; dct:source k:schedule202611_ce1ccc0981e1effa_source .
+k:schedule202611_21c9c85bc7edc97e a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26204 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_21c9c85bc7edc97e_source .
+k:schedule202611_21c9c85bc7edc97e_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a> ; dct:description "Группа 26204, снимок 12.11.2026"@ru .
+k:schedule202611_21c9c85bc7edc97e dct:source <https://table.nsu.ru/group/26204> .
+<https://table.nsu.ru/group/26204> a :Document ; rdfs:label "Расписание группы 26204"@ru .
+k:schedule202611_21c9c85bc7edc97e_teacher a :Participation ; :inProcess k:schedule202611_21c9c85bc7edc97e ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:schedule202611_21c9c85bc7edc97e_source ; dct:source <https://table.nsu.ru/group/26204> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_21c9c85bc7edc97e :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_21c9c85bc7edc97e ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_21c9c85bc7edc97e_source .
+k:group_2026_e09b3fd9cd79afc25def90e7 a :Group ; rdfs:label "26204"@ru .
+k:schedule202611_21c9c85bc7edc97e :forGroup k:group_2026_e09b3fd9cd79afc25def90e7 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_21c9c85bc7edc97e ; rdf:predicate :forGroup ; rdf:object k:group_2026_e09b3fd9cd79afc25def90e7 ; dct:source k:schedule202611_21c9c85bc7edc97e_source .
+k:schedule202611_21c9c85bc7edc97e_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_21c9c85bc7edc97e :hasLesson k:schedule202611_21c9c85bc7edc97e_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_21c9c85bc7edc97e ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_21c9c85bc7edc97e_lesson ; dct:source k:schedule202611_21c9c85bc7edc97e_source .
+k:schedule202611_5c339f55ab5eb0a8 a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26205 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_5c339f55ab5eb0a8_source .
+k:schedule202611_5c339f55ab5eb0a8_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a> ; dct:description "Группа 26205, снимок 12.11.2026"@ru .
+k:schedule202611_5c339f55ab5eb0a8 dct:source <https://table.nsu.ru/group/26205> .
+<https://table.nsu.ru/group/26205> a :Document ; rdfs:label "Расписание группы 26205"@ru .
+k:schedule202611_5c339f55ab5eb0a8_teacher a :Participation ; :inProcess k:schedule202611_5c339f55ab5eb0a8 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:schedule202611_5c339f55ab5eb0a8_source ; dct:source <https://table.nsu.ru/group/26205> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_5c339f55ab5eb0a8 :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5c339f55ab5eb0a8 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_5c339f55ab5eb0a8_source .
+k:group_2026_f83b27c3568d79e686422908 a :Group ; rdfs:label "26205"@ru .
+k:schedule202611_5c339f55ab5eb0a8 :forGroup k:group_2026_f83b27c3568d79e686422908 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5c339f55ab5eb0a8 ; rdf:predicate :forGroup ; rdf:object k:group_2026_f83b27c3568d79e686422908 ; dct:source k:schedule202611_5c339f55ab5eb0a8_source .
+k:schedule202611_5c339f55ab5eb0a8_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_5c339f55ab5eb0a8 :hasLesson k:schedule202611_5c339f55ab5eb0a8_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5c339f55ab5eb0a8 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_5c339f55ab5eb0a8_lesson ; dct:source k:schedule202611_5c339f55ab5eb0a8_source .
+k:schedule202611_5c2a4d390c93dfa6 a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26206 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_5c2a4d390c93dfa6_source .
+k:schedule202611_5c2a4d390c93dfa6_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a> ; dct:description "Группа 26206, снимок 12.11.2026"@ru .
+k:schedule202611_5c2a4d390c93dfa6 dct:source <https://table.nsu.ru/group/26206> .
+<https://table.nsu.ru/group/26206> a :Document ; rdfs:label "Расписание группы 26206"@ru .
+k:schedule202611_5c2a4d390c93dfa6_teacher a :Participation ; :inProcess k:schedule202611_5c2a4d390c93dfa6 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:schedule202611_5c2a4d390c93dfa6_source ; dct:source <https://table.nsu.ru/group/26206> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_5c2a4d390c93dfa6 :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5c2a4d390c93dfa6 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_5c2a4d390c93dfa6_source .
+k:group_2026_656fc73038c63579d6db6ab5 a :Group ; rdfs:label "26206"@ru .
+k:schedule202611_5c2a4d390c93dfa6 :forGroup k:group_2026_656fc73038c63579d6db6ab5 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5c2a4d390c93dfa6 ; rdf:predicate :forGroup ; rdf:object k:group_2026_656fc73038c63579d6db6ab5 ; dct:source k:schedule202611_5c2a4d390c93dfa6_source .
+k:schedule202611_5c2a4d390c93dfa6_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_5c2a4d390c93dfa6 :hasLesson k:schedule202611_5c2a4d390c93dfa6_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5c2a4d390c93dfa6 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_5c2a4d390c93dfa6_lesson ; dct:source k:schedule202611_5c2a4d390c93dfa6_source .
+k:schedule202611_94d5ee6d52d4d1ec a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26207 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_94d5ee6d52d4d1ec_source .
+k:schedule202611_94d5ee6d52d4d1ec_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a> ; dct:description "Группа 26207, снимок 12.11.2026"@ru .
+k:schedule202611_94d5ee6d52d4d1ec dct:source <https://table.nsu.ru/group/26207> .
+<https://table.nsu.ru/group/26207> a :Document ; rdfs:label "Расписание группы 26207"@ru .
+k:schedule202611_94d5ee6d52d4d1ec_teacher a :Participation ; :inProcess k:schedule202611_94d5ee6d52d4d1ec ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:schedule202611_94d5ee6d52d4d1ec_source ; dct:source <https://table.nsu.ru/group/26207> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_94d5ee6d52d4d1ec :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_94d5ee6d52d4d1ec ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_94d5ee6d52d4d1ec_source .
+k:group_2026_39fe64195fb76a869e63b2fa a :Group ; rdfs:label "26207"@ru .
+k:schedule202611_94d5ee6d52d4d1ec :forGroup k:group_2026_39fe64195fb76a869e63b2fa .
+[] a rdf:Statement ; rdf:subject k:schedule202611_94d5ee6d52d4d1ec ; rdf:predicate :forGroup ; rdf:object k:group_2026_39fe64195fb76a869e63b2fa ; dct:source k:schedule202611_94d5ee6d52d4d1ec_source .
+k:schedule202611_94d5ee6d52d4d1ec_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_94d5ee6d52d4d1ec :hasLesson k:schedule202611_94d5ee6d52d4d1ec_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_94d5ee6d52d4d1ec ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_94d5ee6d52d4d1ec_lesson ; dct:source k:schedule202611_94d5ee6d52d4d1ec_source .
+k:schedule202611_117957a9451eecf5 a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26208 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_117957a9451eecf5_source .
+k:schedule202611_117957a9451eecf5_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/b03519b4-06e6-11e6-8152-000c29b4927a> ; dct:description "Группа 26208, снимок 12.11.2026"@ru .
+k:schedule202611_117957a9451eecf5 dct:source <https://table.nsu.ru/group/26208> .
+<https://table.nsu.ru/group/26208> a :Document ; rdfs:label "Расписание группы 26208"@ru .
+k:schedule202611_117957a9451eecf5_teacher a :Participation ; :inProcess k:schedule202611_117957a9451eecf5 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:schedule202611_117957a9451eecf5_source ; dct:source <https://table.nsu.ru/group/26208> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_117957a9451eecf5 :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_117957a9451eecf5 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_117957a9451eecf5_source .
+k:group_2026_33f28d64414c4b6ec3fd8504 a :Group ; rdfs:label "26208"@ru .
+k:schedule202611_117957a9451eecf5 :forGroup k:group_2026_33f28d64414c4b6ec3fd8504 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_117957a9451eecf5 ; rdf:predicate :forGroup ; rdf:object k:group_2026_33f28d64414c4b6ec3fd8504 ; dct:source k:schedule202611_117957a9451eecf5_source .
+k:schedule202611_117957a9451eecf5_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_117957a9451eecf5 :hasLesson k:schedule202611_117957a9451eecf5_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_117957a9451eecf5 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_117957a9451eecf5_lesson ; dct:source k:schedule202611_117957a9451eecf5_source .
+k:schedule202611_d0de422fa29bf08a a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25201 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_d0de422fa29bf08a_source .
+k:schedule202611_d0de422fa29bf08a_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25201, снимок 12.11.2026"@ru .
+k:schedule202611_d0de422fa29bf08a dct:source <https://table.nsu.ru/group/25201> .
+<https://table.nsu.ru/group/25201> a :Document ; rdfs:label "Расписание группы 25201"@ru .
+k:schedule202611_d0de422fa29bf08a_teacher a :Participation ; :inProcess k:schedule202611_d0de422fa29bf08a ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_d0de422fa29bf08a_source ; dct:source <https://table.nsu.ru/group/25201> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_d0de422fa29bf08a :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d0de422fa29bf08a ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_d0de422fa29bf08a_source .
+k:group_2026_eb760fdab1ce135efabebecc a :Group ; rdfs:label "25201"@ru .
+k:schedule202611_d0de422fa29bf08a :forGroup k:group_2026_eb760fdab1ce135efabebecc .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d0de422fa29bf08a ; rdf:predicate :forGroup ; rdf:object k:group_2026_eb760fdab1ce135efabebecc ; dct:source k:schedule202611_d0de422fa29bf08a_source .
+k:schedule202611_d0de422fa29bf08a_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_d0de422fa29bf08a :hasLesson k:schedule202611_d0de422fa29bf08a_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d0de422fa29bf08a ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_d0de422fa29bf08a_lesson ; dct:source k:schedule202611_d0de422fa29bf08a_source .
+k:schedule202611_34f481e43ea33f36 a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25202 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_34f481e43ea33f36_source .
+k:schedule202611_34f481e43ea33f36_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25202, снимок 12.11.2026"@ru .
+k:schedule202611_34f481e43ea33f36 dct:source <https://table.nsu.ru/group/25202> .
+<https://table.nsu.ru/group/25202> a :Document ; rdfs:label "Расписание группы 25202"@ru .
+k:schedule202611_34f481e43ea33f36_teacher a :Participation ; :inProcess k:schedule202611_34f481e43ea33f36 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_34f481e43ea33f36_source ; dct:source <https://table.nsu.ru/group/25202> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_34f481e43ea33f36 :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_34f481e43ea33f36 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_34f481e43ea33f36_source .
+k:group_2026_a3f3ce1a4226cfd2307ea4d2 a :Group ; rdfs:label "25202"@ru .
+k:schedule202611_34f481e43ea33f36 :forGroup k:group_2026_a3f3ce1a4226cfd2307ea4d2 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_34f481e43ea33f36 ; rdf:predicate :forGroup ; rdf:object k:group_2026_a3f3ce1a4226cfd2307ea4d2 ; dct:source k:schedule202611_34f481e43ea33f36_source .
+k:schedule202611_34f481e43ea33f36_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_34f481e43ea33f36 :hasLesson k:schedule202611_34f481e43ea33f36_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_34f481e43ea33f36 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_34f481e43ea33f36_lesson ; dct:source k:schedule202611_34f481e43ea33f36_source .
+k:schedule202611_29b61ded140d9589 a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25203 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_29b61ded140d9589_source .
+k:schedule202611_29b61ded140d9589_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25203, снимок 12.11.2026"@ru .
+k:schedule202611_29b61ded140d9589 dct:source <https://table.nsu.ru/group/25203> .
+<https://table.nsu.ru/group/25203> a :Document ; rdfs:label "Расписание группы 25203"@ru .
+k:schedule202611_29b61ded140d9589_teacher a :Participation ; :inProcess k:schedule202611_29b61ded140d9589 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_29b61ded140d9589_source ; dct:source <https://table.nsu.ru/group/25203> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_29b61ded140d9589 :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_29b61ded140d9589 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_29b61ded140d9589_source .
+k:group_2026_1a487aba5d8579c58c11968c a :Group ; rdfs:label "25203"@ru .
+k:schedule202611_29b61ded140d9589 :forGroup k:group_2026_1a487aba5d8579c58c11968c .
+[] a rdf:Statement ; rdf:subject k:schedule202611_29b61ded140d9589 ; rdf:predicate :forGroup ; rdf:object k:group_2026_1a487aba5d8579c58c11968c ; dct:source k:schedule202611_29b61ded140d9589_source .
+k:schedule202611_29b61ded140d9589_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_29b61ded140d9589 :hasLesson k:schedule202611_29b61ded140d9589_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_29b61ded140d9589 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_29b61ded140d9589_lesson ; dct:source k:schedule202611_29b61ded140d9589_source .
+k:schedule202611_eab555287f8a42a2 a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25204 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_eab555287f8a42a2_source .
+k:schedule202611_eab555287f8a42a2_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25204, снимок 12.11.2026"@ru .
+k:schedule202611_eab555287f8a42a2 dct:source <https://table.nsu.ru/group/25204> .
+<https://table.nsu.ru/group/25204> a :Document ; rdfs:label "Расписание группы 25204"@ru .
+k:schedule202611_eab555287f8a42a2_teacher a :Participation ; :inProcess k:schedule202611_eab555287f8a42a2 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_eab555287f8a42a2_source ; dct:source <https://table.nsu.ru/group/25204> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_eab555287f8a42a2 :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_eab555287f8a42a2 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_eab555287f8a42a2_source .
+k:group_2026_e44805f3d0a6e7a169063520 a :Group ; rdfs:label "25204"@ru .
+k:schedule202611_eab555287f8a42a2 :forGroup k:group_2026_e44805f3d0a6e7a169063520 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_eab555287f8a42a2 ; rdf:predicate :forGroup ; rdf:object k:group_2026_e44805f3d0a6e7a169063520 ; dct:source k:schedule202611_eab555287f8a42a2_source .
+k:schedule202611_eab555287f8a42a2_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_eab555287f8a42a2 :hasLesson k:schedule202611_eab555287f8a42a2_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_eab555287f8a42a2 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_eab555287f8a42a2_lesson ; dct:source k:schedule202611_eab555287f8a42a2_source .
+k:schedule202611_29a6c18f7f3d8f91 a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25205 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_29a6c18f7f3d8f91_source .
+k:schedule202611_29a6c18f7f3d8f91_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25205, снимок 12.11.2026"@ru .
+k:schedule202611_29a6c18f7f3d8f91 dct:source <https://table.nsu.ru/group/25205> .
+<https://table.nsu.ru/group/25205> a :Document ; rdfs:label "Расписание группы 25205"@ru .
+k:schedule202611_29a6c18f7f3d8f91_teacher a :Participation ; :inProcess k:schedule202611_29a6c18f7f3d8f91 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_29a6c18f7f3d8f91_source ; dct:source <https://table.nsu.ru/group/25205> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_29a6c18f7f3d8f91 :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_29a6c18f7f3d8f91 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_29a6c18f7f3d8f91_source .
+k:group_2026_b1dd2abce23a2236194b0273 a :Group ; rdfs:label "25205"@ru .
+k:schedule202611_29a6c18f7f3d8f91 :forGroup k:group_2026_b1dd2abce23a2236194b0273 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_29a6c18f7f3d8f91 ; rdf:predicate :forGroup ; rdf:object k:group_2026_b1dd2abce23a2236194b0273 ; dct:source k:schedule202611_29a6c18f7f3d8f91_source .
+k:schedule202611_29a6c18f7f3d8f91_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_29a6c18f7f3d8f91 :hasLesson k:schedule202611_29a6c18f7f3d8f91_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_29a6c18f7f3d8f91 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_29a6c18f7f3d8f91_lesson ; dct:source k:schedule202611_29a6c18f7f3d8f91_source .
+k:schedule202611_4af271ced450872c a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25206 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_4af271ced450872c_source .
+k:schedule202611_4af271ced450872c_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25206, снимок 12.11.2026"@ru .
+k:schedule202611_4af271ced450872c dct:source <https://table.nsu.ru/group/25206> .
+<https://table.nsu.ru/group/25206> a :Document ; rdfs:label "Расписание группы 25206"@ru .
+k:schedule202611_4af271ced450872c_teacher a :Participation ; :inProcess k:schedule202611_4af271ced450872c ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_4af271ced450872c_source ; dct:source <https://table.nsu.ru/group/25206> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_4af271ced450872c :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4af271ced450872c ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_4af271ced450872c_source .
+k:group_2026_2c0c3df728078445458d47d1 a :Group ; rdfs:label "25206"@ru .
+k:schedule202611_4af271ced450872c :forGroup k:group_2026_2c0c3df728078445458d47d1 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4af271ced450872c ; rdf:predicate :forGroup ; rdf:object k:group_2026_2c0c3df728078445458d47d1 ; dct:source k:schedule202611_4af271ced450872c_source .
+k:schedule202611_4af271ced450872c_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_4af271ced450872c :hasLesson k:schedule202611_4af271ced450872c_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4af271ced450872c ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_4af271ced450872c_lesson ; dct:source k:schedule202611_4af271ced450872c_source .
+k:schedule202611_6ed02952b8c28309 a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25207 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_6ed02952b8c28309_source .
+k:schedule202611_6ed02952b8c28309_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25207, снимок 12.11.2026"@ru .
+k:schedule202611_6ed02952b8c28309 dct:source <https://table.nsu.ru/group/25207> .
+<https://table.nsu.ru/group/25207> a :Document ; rdfs:label "Расписание группы 25207"@ru .
+k:schedule202611_6ed02952b8c28309_teacher a :Participation ; :inProcess k:schedule202611_6ed02952b8c28309 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_6ed02952b8c28309_source ; dct:source <https://table.nsu.ru/group/25207> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_6ed02952b8c28309 :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_6ed02952b8c28309 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_6ed02952b8c28309_source .
+k:group_2026_af5ece405d6cd7b73d07228f a :Group ; rdfs:label "25207"@ru .
+k:schedule202611_6ed02952b8c28309 :forGroup k:group_2026_af5ece405d6cd7b73d07228f .
+[] a rdf:Statement ; rdf:subject k:schedule202611_6ed02952b8c28309 ; rdf:predicate :forGroup ; rdf:object k:group_2026_af5ece405d6cd7b73d07228f ; dct:source k:schedule202611_6ed02952b8c28309_source .
+k:schedule202611_6ed02952b8c28309_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_6ed02952b8c28309 :hasLesson k:schedule202611_6ed02952b8c28309_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_6ed02952b8c28309 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_6ed02952b8c28309_lesson ; dct:source k:schedule202611_6ed02952b8c28309_source .
+k:schedule202611_946dd21023ab475a a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25208 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_946dd21023ab475a_source .
+k:schedule202611_946dd21023ab475a_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25208, снимок 12.11.2026"@ru .
+k:schedule202611_946dd21023ab475a dct:source <https://table.nsu.ru/group/25208> .
+<https://table.nsu.ru/group/25208> a :Document ; rdfs:label "Расписание группы 25208"@ru .
+k:schedule202611_946dd21023ab475a_teacher a :Participation ; :inProcess k:schedule202611_946dd21023ab475a ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_946dd21023ab475a_source ; dct:source <https://table.nsu.ru/group/25208> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_946dd21023ab475a :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_946dd21023ab475a ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_946dd21023ab475a_source .
+k:group_2026_b0c9e7a9e1f907bf5467b751 a :Group ; rdfs:label "25208"@ru .
+k:schedule202611_946dd21023ab475a :forGroup k:group_2026_b0c9e7a9e1f907bf5467b751 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_946dd21023ab475a ; rdf:predicate :forGroup ; rdf:object k:group_2026_b0c9e7a9e1f907bf5467b751 ; dct:source k:schedule202611_946dd21023ab475a_source .
+k:schedule202611_946dd21023ab475a_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_946dd21023ab475a :hasLesson k:schedule202611_946dd21023ab475a_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_946dd21023ab475a ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_946dd21023ab475a_lesson ; dct:source k:schedule202611_946dd21023ab475a_source .
+k:schedule202611_4eff491af6eeef6b a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25209 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_4eff491af6eeef6b_source .
+k:schedule202611_4eff491af6eeef6b_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25209, снимок 12.11.2026"@ru .
+k:schedule202611_4eff491af6eeef6b dct:source <https://table.nsu.ru/group/25209> .
+<https://table.nsu.ru/group/25209> a :Document ; rdfs:label "Расписание группы 25209"@ru .
+k:schedule202611_4eff491af6eeef6b_teacher a :Participation ; :inProcess k:schedule202611_4eff491af6eeef6b ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_4eff491af6eeef6b_source ; dct:source <https://table.nsu.ru/group/25209> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_4eff491af6eeef6b :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4eff491af6eeef6b ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_4eff491af6eeef6b_source .
+k:group_2026_dac1a308f9442d187b185d5d a :Group ; rdfs:label "25209"@ru .
+k:schedule202611_4eff491af6eeef6b :forGroup k:group_2026_dac1a308f9442d187b185d5d .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4eff491af6eeef6b ; rdf:predicate :forGroup ; rdf:object k:group_2026_dac1a308f9442d187b185d5d ; dct:source k:schedule202611_4eff491af6eeef6b_source .
+k:schedule202611_4eff491af6eeef6b_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_4eff491af6eeef6b :hasLesson k:schedule202611_4eff491af6eeef6b_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4eff491af6eeef6b ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_4eff491af6eeef6b_lesson ; dct:source k:schedule202611_4eff491af6eeef6b_source .
+k:schedule202611_6e5ce2ae7d5d278c a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25210 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_6e5ce2ae7d5d278c_source .
+k:schedule202611_6e5ce2ae7d5d278c_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25210, снимок 12.11.2026"@ru .
+k:schedule202611_6e5ce2ae7d5d278c dct:source <https://table.nsu.ru/group/25210> .
+<https://table.nsu.ru/group/25210> a :Document ; rdfs:label "Расписание группы 25210"@ru .
+k:schedule202611_6e5ce2ae7d5d278c_teacher a :Participation ; :inProcess k:schedule202611_6e5ce2ae7d5d278c ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_6e5ce2ae7d5d278c_source ; dct:source <https://table.nsu.ru/group/25210> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_6e5ce2ae7d5d278c :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_6e5ce2ae7d5d278c ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_6e5ce2ae7d5d278c_source .
+k:group_2026_eb876e8b6fd0ac2dae3f9541 a :Group ; rdfs:label "25210"@ru .
+k:schedule202611_6e5ce2ae7d5d278c :forGroup k:group_2026_eb876e8b6fd0ac2dae3f9541 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_6e5ce2ae7d5d278c ; rdf:predicate :forGroup ; rdf:object k:group_2026_eb876e8b6fd0ac2dae3f9541 ; dct:source k:schedule202611_6e5ce2ae7d5d278c_source .
+k:schedule202611_6e5ce2ae7d5d278c_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_6e5ce2ae7d5d278c :hasLesson k:schedule202611_6e5ce2ae7d5d278c_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_6e5ce2ae7d5d278c ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_6e5ce2ae7d5d278c_lesson ; dct:source k:schedule202611_6e5ce2ae7d5d278c_source .
+k:schedule202611_7fd5ee90583db852 a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25211 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_7fd5ee90583db852_source .
+k:schedule202611_7fd5ee90583db852_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25211, снимок 12.11.2026"@ru .
+k:schedule202611_7fd5ee90583db852 dct:source <https://table.nsu.ru/group/25211> .
+<https://table.nsu.ru/group/25211> a :Document ; rdfs:label "Расписание группы 25211"@ru .
+k:schedule202611_7fd5ee90583db852_teacher a :Participation ; :inProcess k:schedule202611_7fd5ee90583db852 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_7fd5ee90583db852_source ; dct:source <https://table.nsu.ru/group/25211> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_7fd5ee90583db852 :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_7fd5ee90583db852 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_7fd5ee90583db852_source .
+k:group_2026_3af70301776c1db7bb8d3da2 a :Group ; rdfs:label "25211"@ru .
+k:schedule202611_7fd5ee90583db852 :forGroup k:group_2026_3af70301776c1db7bb8d3da2 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_7fd5ee90583db852 ; rdf:predicate :forGroup ; rdf:object k:group_2026_3af70301776c1db7bb8d3da2 ; dct:source k:schedule202611_7fd5ee90583db852_source .
+k:schedule202611_7fd5ee90583db852_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_7fd5ee90583db852 :hasLesson k:schedule202611_7fd5ee90583db852_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_7fd5ee90583db852 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_7fd5ee90583db852_lesson ; dct:source k:schedule202611_7fd5ee90583db852_source .
+k:schedule202611_4d613a067c03796f a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25212 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_4d613a067c03796f_source .
+k:schedule202611_4d613a067c03796f_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/489c0ce2-06e9-11e6-8152-000c29b4927a> ; dct:description "Группа 25212, снимок 12.11.2026"@ru .
+k:schedule202611_4d613a067c03796f dct:source <https://table.nsu.ru/group/25212> .
+<https://table.nsu.ru/group/25212> a :Document ; rdfs:label "Расписание группы 25212"@ru .
+k:schedule202611_4d613a067c03796f_teacher a :Participation ; :inProcess k:schedule202611_4d613a067c03796f ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:rylov ; dct:source k:schedule202611_4d613a067c03796f_source ; dct:source <https://table.nsu.ru/group/25212> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_4d613a067c03796f :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4d613a067c03796f ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_4d613a067c03796f_source .
+k:group_2026_09942c2c38b1b7a66a3c1470 a :Group ; rdfs:label "25212"@ru .
+k:schedule202611_4d613a067c03796f :forGroup k:group_2026_09942c2c38b1b7a66a3c1470 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4d613a067c03796f ; rdf:predicate :forGroup ; rdf:object k:group_2026_09942c2c38b1b7a66a3c1470 ; dct:source k:schedule202611_4d613a067c03796f_source .
+k:schedule202611_4d613a067c03796f_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_4d613a067c03796f :hasLesson k:schedule202611_4d613a067c03796f_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4d613a067c03796f ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_4d613a067c03796f_lesson ; dct:source k:schedule202611_4d613a067c03796f_source .
+k:schedule202611_b88a7e315b00f838 a :CourseOffering ; rdfs:label "Когнитивная психология · 24201 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_b88a7e315b00f838_source .
+k:schedule202611_b88a7e315b00f838_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a> ; dct:description "Группа 24201, снимок 12.11.2026"@ru .
+k:schedule202611_b88a7e315b00f838 dct:source <https://table.nsu.ru/group/24201> .
+<https://table.nsu.ru/group/24201> a :Document ; rdfs:label "Расписание группы 24201"@ru .
+k:schedule202611_b88a7e315b00f838_teacher a :Participation ; :inProcess k:schedule202611_b88a7e315b00f838 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:savostyanov ; dct:source k:schedule202611_b88a7e315b00f838_source ; dct:source <https://table.nsu.ru/group/24201> .
+k:discipline_2026_bb25605cba2cde3096f8c221 a :Discipline ; rdfs:label "Когнитивная психология"@ru .
+k:schedule202611_b88a7e315b00f838 :hasDiscipline k:discipline_2026_bb25605cba2cde3096f8c221 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_b88a7e315b00f838 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_bb25605cba2cde3096f8c221 ; dct:source k:schedule202611_b88a7e315b00f838_source .
+k:group_2026_0f7075e124ea5a9fdc74fb5b a :Group ; rdfs:label "24201"@ru .
+k:schedule202611_b88a7e315b00f838 :forGroup k:group_2026_0f7075e124ea5a9fdc74fb5b .
+[] a rdf:Statement ; rdf:subject k:schedule202611_b88a7e315b00f838 ; rdf:predicate :forGroup ; rdf:object k:group_2026_0f7075e124ea5a9fdc74fb5b ; dct:source k:schedule202611_b88a7e315b00f838_source .
+k:schedule202611_b88a7e315b00f838_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_b88a7e315b00f838 :hasLesson k:schedule202611_b88a7e315b00f838_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_b88a7e315b00f838 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_b88a7e315b00f838_lesson ; dct:source k:schedule202611_b88a7e315b00f838_source .
+k:schedule202611_158f6a065e7be53b a :CourseOffering ; rdfs:label "Когнитивная психология · 24202 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_158f6a065e7be53b_source .
+k:schedule202611_158f6a065e7be53b_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a> ; dct:description "Группа 24202, снимок 12.11.2026"@ru .
+k:schedule202611_158f6a065e7be53b dct:source <https://table.nsu.ru/group/24202> .
+<https://table.nsu.ru/group/24202> a :Document ; rdfs:label "Расписание группы 24202"@ru .
+k:schedule202611_158f6a065e7be53b_teacher a :Participation ; :inProcess k:schedule202611_158f6a065e7be53b ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:savostyanov ; dct:source k:schedule202611_158f6a065e7be53b_source ; dct:source <https://table.nsu.ru/group/24202> .
+k:discipline_2026_bb25605cba2cde3096f8c221 a :Discipline ; rdfs:label "Когнитивная психология"@ru .
+k:schedule202611_158f6a065e7be53b :hasDiscipline k:discipline_2026_bb25605cba2cde3096f8c221 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_158f6a065e7be53b ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_bb25605cba2cde3096f8c221 ; dct:source k:schedule202611_158f6a065e7be53b_source .
+k:group_2026_e3d7e392d2a314a085cd54e9 a :Group ; rdfs:label "24202"@ru .
+k:schedule202611_158f6a065e7be53b :forGroup k:group_2026_e3d7e392d2a314a085cd54e9 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_158f6a065e7be53b ; rdf:predicate :forGroup ; rdf:object k:group_2026_e3d7e392d2a314a085cd54e9 ; dct:source k:schedule202611_158f6a065e7be53b_source .
+k:schedule202611_158f6a065e7be53b_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_158f6a065e7be53b :hasLesson k:schedule202611_158f6a065e7be53b_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_158f6a065e7be53b ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_158f6a065e7be53b_lesson ; dct:source k:schedule202611_158f6a065e7be53b_source .
+k:schedule202611_fd55a935cc1928b9 a :CourseOffering ; rdfs:label "Когнитивная психология · 24203 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_fd55a935cc1928b9_source .
+k:schedule202611_fd55a935cc1928b9_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a> ; dct:description "Группа 24203, снимок 12.11.2026"@ru .
+k:schedule202611_fd55a935cc1928b9 dct:source <https://table.nsu.ru/group/24203> .
+<https://table.nsu.ru/group/24203> a :Document ; rdfs:label "Расписание группы 24203"@ru .
+k:schedule202611_fd55a935cc1928b9_teacher a :Participation ; :inProcess k:schedule202611_fd55a935cc1928b9 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:savostyanov ; dct:source k:schedule202611_fd55a935cc1928b9_source ; dct:source <https://table.nsu.ru/group/24203> .
+k:discipline_2026_bb25605cba2cde3096f8c221 a :Discipline ; rdfs:label "Когнитивная психология"@ru .
+k:schedule202611_fd55a935cc1928b9 :hasDiscipline k:discipline_2026_bb25605cba2cde3096f8c221 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_fd55a935cc1928b9 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_bb25605cba2cde3096f8c221 ; dct:source k:schedule202611_fd55a935cc1928b9_source .
+k:group_2026_6e36ae06bda0441cd49c5fdd a :Group ; rdfs:label "24203"@ru .
+k:schedule202611_fd55a935cc1928b9 :forGroup k:group_2026_6e36ae06bda0441cd49c5fdd .
+[] a rdf:Statement ; rdf:subject k:schedule202611_fd55a935cc1928b9 ; rdf:predicate :forGroup ; rdf:object k:group_2026_6e36ae06bda0441cd49c5fdd ; dct:source k:schedule202611_fd55a935cc1928b9_source .
+k:schedule202611_fd55a935cc1928b9_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_fd55a935cc1928b9 :hasLesson k:schedule202611_fd55a935cc1928b9_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_fd55a935cc1928b9 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_fd55a935cc1928b9_lesson ; dct:source k:schedule202611_fd55a935cc1928b9_source .
+k:schedule202611_a9acc1e0b841b9c1 a :CourseOffering ; rdfs:label "Когнитивная психология · 24204 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_a9acc1e0b841b9c1_source .
+k:schedule202611_a9acc1e0b841b9c1_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a> ; dct:description "Группа 24204, снимок 12.11.2026"@ru .
+k:schedule202611_a9acc1e0b841b9c1 dct:source <https://table.nsu.ru/group/24204> .
+<https://table.nsu.ru/group/24204> a :Document ; rdfs:label "Расписание группы 24204"@ru .
+k:schedule202611_a9acc1e0b841b9c1_teacher a :Participation ; :inProcess k:schedule202611_a9acc1e0b841b9c1 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:savostyanov ; dct:source k:schedule202611_a9acc1e0b841b9c1_source ; dct:source <https://table.nsu.ru/group/24204> .
+k:discipline_2026_bb25605cba2cde3096f8c221 a :Discipline ; rdfs:label "Когнитивная психология"@ru .
+k:schedule202611_a9acc1e0b841b9c1 :hasDiscipline k:discipline_2026_bb25605cba2cde3096f8c221 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_a9acc1e0b841b9c1 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_bb25605cba2cde3096f8c221 ; dct:source k:schedule202611_a9acc1e0b841b9c1_source .
+k:group_2026_9435e5349e585c587ce992cd a :Group ; rdfs:label "24204"@ru .
+k:schedule202611_a9acc1e0b841b9c1 :forGroup k:group_2026_9435e5349e585c587ce992cd .
+[] a rdf:Statement ; rdf:subject k:schedule202611_a9acc1e0b841b9c1 ; rdf:predicate :forGroup ; rdf:object k:group_2026_9435e5349e585c587ce992cd ; dct:source k:schedule202611_a9acc1e0b841b9c1_source .
+k:schedule202611_a9acc1e0b841b9c1_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_a9acc1e0b841b9c1 :hasLesson k:schedule202611_a9acc1e0b841b9c1_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_a9acc1e0b841b9c1 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_a9acc1e0b841b9c1_lesson ; dct:source k:schedule202611_a9acc1e0b841b9c1_source .
+k:schedule202611_104ae8ee1218c3c4 a :CourseOffering ; rdfs:label "Когнитивная психология · 24205 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_104ae8ee1218c3c4_source .
+k:schedule202611_104ae8ee1218c3c4_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a> ; dct:description "Группа 24205, снимок 12.11.2026"@ru .
+k:schedule202611_104ae8ee1218c3c4 dct:source <https://table.nsu.ru/group/24205> .
+<https://table.nsu.ru/group/24205> a :Document ; rdfs:label "Расписание группы 24205"@ru .
+k:schedule202611_104ae8ee1218c3c4_teacher a :Participation ; :inProcess k:schedule202611_104ae8ee1218c3c4 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:savostyanov ; dct:source k:schedule202611_104ae8ee1218c3c4_source ; dct:source <https://table.nsu.ru/group/24205> .
+k:discipline_2026_bb25605cba2cde3096f8c221 a :Discipline ; rdfs:label "Когнитивная психология"@ru .
+k:schedule202611_104ae8ee1218c3c4 :hasDiscipline k:discipline_2026_bb25605cba2cde3096f8c221 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_104ae8ee1218c3c4 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_bb25605cba2cde3096f8c221 ; dct:source k:schedule202611_104ae8ee1218c3c4_source .
+k:group_2026_9d16bf60387a8bf033ba094b a :Group ; rdfs:label "24205"@ru .
+k:schedule202611_104ae8ee1218c3c4 :forGroup k:group_2026_9d16bf60387a8bf033ba094b .
+[] a rdf:Statement ; rdf:subject k:schedule202611_104ae8ee1218c3c4 ; rdf:predicate :forGroup ; rdf:object k:group_2026_9d16bf60387a8bf033ba094b ; dct:source k:schedule202611_104ae8ee1218c3c4_source .
+k:schedule202611_104ae8ee1218c3c4_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_104ae8ee1218c3c4 :hasLesson k:schedule202611_104ae8ee1218c3c4_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_104ae8ee1218c3c4 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_104ae8ee1218c3c4_lesson ; dct:source k:schedule202611_104ae8ee1218c3c4_source .
+k:schedule202611_2ae6defb014094ca a :CourseOffering ; rdfs:label "Когнитивная психология · 24206 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_2ae6defb014094ca_source .
+k:schedule202611_2ae6defb014094ca_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a> ; dct:description "Группа 24206, снимок 12.11.2026"@ru .
+k:schedule202611_2ae6defb014094ca dct:source <https://table.nsu.ru/group/24206> .
+<https://table.nsu.ru/group/24206> a :Document ; rdfs:label "Расписание группы 24206"@ru .
+k:schedule202611_2ae6defb014094ca_teacher a :Participation ; :inProcess k:schedule202611_2ae6defb014094ca ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:savostyanov ; dct:source k:schedule202611_2ae6defb014094ca_source ; dct:source <https://table.nsu.ru/group/24206> .
+k:discipline_2026_bb25605cba2cde3096f8c221 a :Discipline ; rdfs:label "Когнитивная психология"@ru .
+k:schedule202611_2ae6defb014094ca :hasDiscipline k:discipline_2026_bb25605cba2cde3096f8c221 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2ae6defb014094ca ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_bb25605cba2cde3096f8c221 ; dct:source k:schedule202611_2ae6defb014094ca_source .
+k:group_2026_ccf887bbd52debf458e531f7 a :Group ; rdfs:label "24206"@ru .
+k:schedule202611_2ae6defb014094ca :forGroup k:group_2026_ccf887bbd52debf458e531f7 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2ae6defb014094ca ; rdf:predicate :forGroup ; rdf:object k:group_2026_ccf887bbd52debf458e531f7 ; dct:source k:schedule202611_2ae6defb014094ca_source .
+k:schedule202611_2ae6defb014094ca_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_2ae6defb014094ca :hasLesson k:schedule202611_2ae6defb014094ca_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2ae6defb014094ca ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_2ae6defb014094ca_lesson ; dct:source k:schedule202611_2ae6defb014094ca_source .
+k:schedule202611_97b69aba4abc7df5 a :CourseOffering ; rdfs:label "Когнитивная психология · 24207 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_97b69aba4abc7df5_source .
+k:schedule202611_97b69aba4abc7df5_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a> ; dct:description "Группа 24207, снимок 12.11.2026"@ru .
+k:schedule202611_97b69aba4abc7df5 dct:source <https://table.nsu.ru/group/24207> .
+<https://table.nsu.ru/group/24207> a :Document ; rdfs:label "Расписание группы 24207"@ru .
+k:schedule202611_97b69aba4abc7df5_teacher a :Participation ; :inProcess k:schedule202611_97b69aba4abc7df5 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:savostyanov ; dct:source k:schedule202611_97b69aba4abc7df5_source ; dct:source <https://table.nsu.ru/group/24207> .
+k:discipline_2026_bb25605cba2cde3096f8c221 a :Discipline ; rdfs:label "Когнитивная психология"@ru .
+k:schedule202611_97b69aba4abc7df5 :hasDiscipline k:discipline_2026_bb25605cba2cde3096f8c221 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_97b69aba4abc7df5 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_bb25605cba2cde3096f8c221 ; dct:source k:schedule202611_97b69aba4abc7df5_source .
+k:group_2026_5ceb8dc28903243496a9e32d a :Group ; rdfs:label "24207"@ru .
+k:schedule202611_97b69aba4abc7df5 :forGroup k:group_2026_5ceb8dc28903243496a9e32d .
+[] a rdf:Statement ; rdf:subject k:schedule202611_97b69aba4abc7df5 ; rdf:predicate :forGroup ; rdf:object k:group_2026_5ceb8dc28903243496a9e32d ; dct:source k:schedule202611_97b69aba4abc7df5_source .
+k:schedule202611_97b69aba4abc7df5_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_97b69aba4abc7df5 :hasLesson k:schedule202611_97b69aba4abc7df5_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_97b69aba4abc7df5 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_97b69aba4abc7df5_lesson ; dct:source k:schedule202611_97b69aba4abc7df5_source .
+k:schedule202611_5ab967c1f9b38766 a :CourseOffering ; rdfs:label "Когнитивная психология · 24208 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_5ab967c1f9b38766_source .
+k:schedule202611_5ab967c1f9b38766_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a> ; dct:description "Группа 24208, снимок 12.11.2026"@ru .
+k:schedule202611_5ab967c1f9b38766 dct:source <https://table.nsu.ru/group/24208> .
+<https://table.nsu.ru/group/24208> a :Document ; rdfs:label "Расписание группы 24208"@ru .
+k:schedule202611_5ab967c1f9b38766_teacher a :Participation ; :inProcess k:schedule202611_5ab967c1f9b38766 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:savostyanov ; dct:source k:schedule202611_5ab967c1f9b38766_source ; dct:source <https://table.nsu.ru/group/24208> .
+k:discipline_2026_bb25605cba2cde3096f8c221 a :Discipline ; rdfs:label "Когнитивная психология"@ru .
+k:schedule202611_5ab967c1f9b38766 :hasDiscipline k:discipline_2026_bb25605cba2cde3096f8c221 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5ab967c1f9b38766 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_bb25605cba2cde3096f8c221 ; dct:source k:schedule202611_5ab967c1f9b38766_source .
+k:group_2026_f3e43d7df8f23b7fc798a1f5 a :Group ; rdfs:label "24208"@ru .
+k:schedule202611_5ab967c1f9b38766 :forGroup k:group_2026_f3e43d7df8f23b7fc798a1f5 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5ab967c1f9b38766 ; rdf:predicate :forGroup ; rdf:object k:group_2026_f3e43d7df8f23b7fc798a1f5 ; dct:source k:schedule202611_5ab967c1f9b38766_source .
+k:schedule202611_5ab967c1f9b38766_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_5ab967c1f9b38766 :hasLesson k:schedule202611_5ab967c1f9b38766_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5ab967c1f9b38766 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_5ab967c1f9b38766_lesson ; dct:source k:schedule202611_5ab967c1f9b38766_source .
+k:schedule202611_2556483463cb5bd8 a :CourseOffering ; rdfs:label "Когнитивная психология · 24209 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_2556483463cb5bd8_source .
+k:schedule202611_2556483463cb5bd8_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/a4e07619-06ea-11e6-8152-000c29b4927a> ; dct:description "Группа 24209, снимок 12.11.2026"@ru .
+k:schedule202611_2556483463cb5bd8 dct:source <https://table.nsu.ru/group/24209> .
+<https://table.nsu.ru/group/24209> a :Document ; rdfs:label "Расписание группы 24209"@ru .
+k:schedule202611_2556483463cb5bd8_teacher a :Participation ; :inProcess k:schedule202611_2556483463cb5bd8 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:savostyanov ; dct:source k:schedule202611_2556483463cb5bd8_source ; dct:source <https://table.nsu.ru/group/24209> .
+k:discipline_2026_bb25605cba2cde3096f8c221 a :Discipline ; rdfs:label "Когнитивная психология"@ru .
+k:schedule202611_2556483463cb5bd8 :hasDiscipline k:discipline_2026_bb25605cba2cde3096f8c221 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2556483463cb5bd8 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_bb25605cba2cde3096f8c221 ; dct:source k:schedule202611_2556483463cb5bd8_source .
+k:group_2026_64242a2a3277968c73eb590a a :Group ; rdfs:label "24209"@ru .
+k:schedule202611_2556483463cb5bd8 :forGroup k:group_2026_64242a2a3277968c73eb590a .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2556483463cb5bd8 ; rdf:predicate :forGroup ; rdf:object k:group_2026_64242a2a3277968c73eb590a ; dct:source k:schedule202611_2556483463cb5bd8_source .
+k:schedule202611_2556483463cb5bd8_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_2556483463cb5bd8 :hasLesson k:schedule202611_2556483463cb5bd8_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2556483463cb5bd8 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_2556483463cb5bd8_lesson ; dct:source k:schedule202611_2556483463cb5bd8_source .
+k:schedule202611_434b3bf147901507 a :CourseOffering ; rdfs:label "Основы объектно-ориентированного программирования · 25211 · лабораторное занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_434b3bf147901507_source .
+k:schedule202611_434b3bf147901507_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/5e516170-af21-11e7-81d3-005056af65d6> ; dct:description "Группа 25211, снимок 12.11.2026"@ru .
+k:schedule202611_434b3bf147901507 dct:source <https://table.nsu.ru/group/25211> .
+<https://table.nsu.ru/group/25211> a :Document ; rdfs:label "Расписание группы 25211"@ru .
+k:schedule202611_434b3bf147901507_teacher a :Participation ; :inProcess k:schedule202611_434b3bf147901507 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:tregubov ; dct:source k:schedule202611_434b3bf147901507_source ; dct:source <https://table.nsu.ru/group/25211> .
+k:discipline_2026_1e9a8d9e15fd5c402136ce17 a :Discipline ; rdfs:label "Основы объектно-ориентированного программирования"@ru .
+k:schedule202611_434b3bf147901507 :hasDiscipline k:discipline_2026_1e9a8d9e15fd5c402136ce17 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_434b3bf147901507 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e9a8d9e15fd5c402136ce17 ; dct:source k:schedule202611_434b3bf147901507_source .
+k:group_2026_3af70301776c1db7bb8d3da2 a :Group ; rdfs:label "25211"@ru .
+k:schedule202611_434b3bf147901507 :forGroup k:group_2026_3af70301776c1db7bb8d3da2 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_434b3bf147901507 ; rdf:predicate :forGroup ; rdf:object k:group_2026_3af70301776c1db7bb8d3da2 ; dct:source k:schedule202611_434b3bf147901507_source .
+k:schedule202611_434b3bf147901507_lesson a :Lesson ; rdfs:label "лабораторное занятие"@ru .
+k:schedule202611_434b3bf147901507 :hasLesson k:schedule202611_434b3bf147901507_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_434b3bf147901507 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_434b3bf147901507_lesson ; dct:source k:schedule202611_434b3bf147901507_source .
+k:schedule202611_ff1f24a92fcd7224 a :CourseOffering ; rdfs:label "Анализ алгоритмов · 26221 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_ff1f24a92fcd7224_source .
+k:schedule202611_ff1f24a92fcd7224_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 26221, снимок 12.11.2026"@ru .
+k:schedule202611_ff1f24a92fcd7224 dct:source <https://table.nsu.ru/group/26221> .
+<https://table.nsu.ru/group/26221> a :Document ; rdfs:label "Расписание группы 26221"@ru .
+k:schedule202611_ff1f24a92fcd7224_teacher a :Participation ; :inProcess k:schedule202611_ff1f24a92fcd7224 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_ff1f24a92fcd7224_source ; dct:source <https://table.nsu.ru/group/26221> .
+k:discipline_2026_0562e823dfbd9fc267631f11 a :Discipline ; rdfs:label "Анализ алгоритмов"@ru .
+k:schedule202611_ff1f24a92fcd7224 :hasDiscipline k:discipline_2026_0562e823dfbd9fc267631f11 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_ff1f24a92fcd7224 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_0562e823dfbd9fc267631f11 ; dct:source k:schedule202611_ff1f24a92fcd7224_source .
+k:group_2026_a37920497ba13f1b62b393b3 a :Group ; rdfs:label "26221"@ru .
+k:schedule202611_ff1f24a92fcd7224 :forGroup k:group_2026_a37920497ba13f1b62b393b3 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_ff1f24a92fcd7224 ; rdf:predicate :forGroup ; rdf:object k:group_2026_a37920497ba13f1b62b393b3 ; dct:source k:schedule202611_ff1f24a92fcd7224_source .
+k:schedule202611_ff1f24a92fcd7224_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_ff1f24a92fcd7224 :hasLesson k:schedule202611_ff1f24a92fcd7224_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_ff1f24a92fcd7224 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_ff1f24a92fcd7224_lesson ; dct:source k:schedule202611_ff1f24a92fcd7224_source .
+k:schedule202611_c6e7a216b9fb8251 a :CourseOffering ; rdfs:label "Анализ алгоритмов · 26224 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_c6e7a216b9fb8251_source .
+k:schedule202611_c6e7a216b9fb8251_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 26224, снимок 12.11.2026"@ru .
+k:schedule202611_c6e7a216b9fb8251 dct:source <https://table.nsu.ru/group/26224> .
+<https://table.nsu.ru/group/26224> a :Document ; rdfs:label "Расписание группы 26224"@ru .
+k:schedule202611_c6e7a216b9fb8251_teacher a :Participation ; :inProcess k:schedule202611_c6e7a216b9fb8251 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_c6e7a216b9fb8251_source ; dct:source <https://table.nsu.ru/group/26224> .
+k:discipline_2026_0562e823dfbd9fc267631f11 a :Discipline ; rdfs:label "Анализ алгоритмов"@ru .
+k:schedule202611_c6e7a216b9fb8251 :hasDiscipline k:discipline_2026_0562e823dfbd9fc267631f11 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_c6e7a216b9fb8251 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_0562e823dfbd9fc267631f11 ; dct:source k:schedule202611_c6e7a216b9fb8251_source .
+k:group_2026_34e84d31bee785a8b1552446 a :Group ; rdfs:label "26224"@ru .
+k:schedule202611_c6e7a216b9fb8251 :forGroup k:group_2026_34e84d31bee785a8b1552446 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_c6e7a216b9fb8251 ; rdf:predicate :forGroup ; rdf:object k:group_2026_34e84d31bee785a8b1552446 ; dct:source k:schedule202611_c6e7a216b9fb8251_source .
+k:schedule202611_c6e7a216b9fb8251_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_c6e7a216b9fb8251 :hasLesson k:schedule202611_c6e7a216b9fb8251_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_c6e7a216b9fb8251 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_c6e7a216b9fb8251_lesson ; dct:source k:schedule202611_c6e7a216b9fb8251_source .
+k:schedule202611_265abd2f92d68a57 a :CourseOffering ; rdfs:label "Анализ алгоритмов · 26224 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_265abd2f92d68a57_source .
+k:schedule202611_265abd2f92d68a57_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 26224, снимок 12.11.2026"@ru .
+k:schedule202611_265abd2f92d68a57 dct:source <https://table.nsu.ru/group/26224> .
+<https://table.nsu.ru/group/26224> a :Document ; rdfs:label "Расписание группы 26224"@ru .
+k:schedule202611_265abd2f92d68a57_teacher a :Participation ; :inProcess k:schedule202611_265abd2f92d68a57 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_265abd2f92d68a57_source ; dct:source <https://table.nsu.ru/group/26224> .
+k:discipline_2026_0562e823dfbd9fc267631f11 a :Discipline ; rdfs:label "Анализ алгоритмов"@ru .
+k:schedule202611_265abd2f92d68a57 :hasDiscipline k:discipline_2026_0562e823dfbd9fc267631f11 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_265abd2f92d68a57 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_0562e823dfbd9fc267631f11 ; dct:source k:schedule202611_265abd2f92d68a57_source .
+k:group_2026_34e84d31bee785a8b1552446 a :Group ; rdfs:label "26224"@ru .
+k:schedule202611_265abd2f92d68a57 :forGroup k:group_2026_34e84d31bee785a8b1552446 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_265abd2f92d68a57 ; rdf:predicate :forGroup ; rdf:object k:group_2026_34e84d31bee785a8b1552446 ; dct:source k:schedule202611_265abd2f92d68a57_source .
+k:schedule202611_265abd2f92d68a57_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_265abd2f92d68a57 :hasLesson k:schedule202611_265abd2f92d68a57_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_265abd2f92d68a57 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_265abd2f92d68a57_lesson ; dct:source k:schedule202611_265abd2f92d68a57_source .
+k:schedule202611_2a454da8c6e55ffe a :CourseOffering ; rdfs:label "Анализ алгоритмов · 26225 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_2a454da8c6e55ffe_source .
+k:schedule202611_2a454da8c6e55ffe_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 26225, снимок 12.11.2026"@ru .
+k:schedule202611_2a454da8c6e55ffe dct:source <https://table.nsu.ru/group/26225> .
+<https://table.nsu.ru/group/26225> a :Document ; rdfs:label "Расписание группы 26225"@ru .
+k:schedule202611_2a454da8c6e55ffe_teacher a :Participation ; :inProcess k:schedule202611_2a454da8c6e55ffe ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_2a454da8c6e55ffe_source ; dct:source <https://table.nsu.ru/group/26225> .
+k:discipline_2026_0562e823dfbd9fc267631f11 a :Discipline ; rdfs:label "Анализ алгоритмов"@ru .
+k:schedule202611_2a454da8c6e55ffe :hasDiscipline k:discipline_2026_0562e823dfbd9fc267631f11 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2a454da8c6e55ffe ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_0562e823dfbd9fc267631f11 ; dct:source k:schedule202611_2a454da8c6e55ffe_source .
+k:group_2026_2eb176eceda31956f5918bd8 a :Group ; rdfs:label "26225"@ru .
+k:schedule202611_2a454da8c6e55ffe :forGroup k:group_2026_2eb176eceda31956f5918bd8 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2a454da8c6e55ffe ; rdf:predicate :forGroup ; rdf:object k:group_2026_2eb176eceda31956f5918bd8 ; dct:source k:schedule202611_2a454da8c6e55ffe_source .
+k:schedule202611_2a454da8c6e55ffe_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_2a454da8c6e55ffe :hasLesson k:schedule202611_2a454da8c6e55ffe_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2a454da8c6e55ffe ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_2a454da8c6e55ffe_lesson ; dct:source k:schedule202611_2a454da8c6e55ffe_source .
+k:schedule202611_4f589169c02f02eb a :CourseOffering ; rdfs:label "Анализ алгоритмов · 26225 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_4f589169c02f02eb_source .
+k:schedule202611_4f589169c02f02eb_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 26225, снимок 12.11.2026"@ru .
+k:schedule202611_4f589169c02f02eb dct:source <https://table.nsu.ru/group/26225> .
+<https://table.nsu.ru/group/26225> a :Document ; rdfs:label "Расписание группы 26225"@ru .
+k:schedule202611_4f589169c02f02eb_teacher a :Participation ; :inProcess k:schedule202611_4f589169c02f02eb ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_4f589169c02f02eb_source ; dct:source <https://table.nsu.ru/group/26225> .
+k:discipline_2026_0562e823dfbd9fc267631f11 a :Discipline ; rdfs:label "Анализ алгоритмов"@ru .
+k:schedule202611_4f589169c02f02eb :hasDiscipline k:discipline_2026_0562e823dfbd9fc267631f11 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4f589169c02f02eb ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_0562e823dfbd9fc267631f11 ; dct:source k:schedule202611_4f589169c02f02eb_source .
+k:group_2026_2eb176eceda31956f5918bd8 a :Group ; rdfs:label "26225"@ru .
+k:schedule202611_4f589169c02f02eb :forGroup k:group_2026_2eb176eceda31956f5918bd8 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4f589169c02f02eb ; rdf:predicate :forGroup ; rdf:object k:group_2026_2eb176eceda31956f5918bd8 ; dct:source k:schedule202611_4f589169c02f02eb_source .
+k:schedule202611_4f589169c02f02eb_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_4f589169c02f02eb :hasLesson k:schedule202611_4f589169c02f02eb_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4f589169c02f02eb ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_4f589169c02f02eb_lesson ; dct:source k:schedule202611_4f589169c02f02eb_source .
+k:schedule202611_13d603685ed6a751 a :CourseOffering ; rdfs:label "Интеллектуальные системы · 25221 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_13d603685ed6a751_source .
+k:schedule202611_13d603685ed6a751_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25221, снимок 12.11.2026"@ru .
+k:schedule202611_13d603685ed6a751 dct:source <https://table.nsu.ru/group/25221> .
+<https://table.nsu.ru/group/25221> a :Document ; rdfs:label "Расписание группы 25221"@ru .
+k:schedule202611_13d603685ed6a751_teacher a :Participation ; :inProcess k:schedule202611_13d603685ed6a751 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_13d603685ed6a751_source ; dct:source <https://table.nsu.ru/group/25221> .
+k:discipline_2026_1e8b2fd2c17328ee9d436d32 a :Discipline ; rdfs:label "Интеллектуальные системы"@ru .
+k:schedule202611_13d603685ed6a751 :hasDiscipline k:discipline_2026_1e8b2fd2c17328ee9d436d32 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_13d603685ed6a751 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e8b2fd2c17328ee9d436d32 ; dct:source k:schedule202611_13d603685ed6a751_source .
+k:group_2026_0a2891b0ab3e7d2a3747cf6e a :Group ; rdfs:label "25221"@ru .
+k:schedule202611_13d603685ed6a751 :forGroup k:group_2026_0a2891b0ab3e7d2a3747cf6e .
+[] a rdf:Statement ; rdf:subject k:schedule202611_13d603685ed6a751 ; rdf:predicate :forGroup ; rdf:object k:group_2026_0a2891b0ab3e7d2a3747cf6e ; dct:source k:schedule202611_13d603685ed6a751_source .
+k:schedule202611_13d603685ed6a751_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_13d603685ed6a751 :hasLesson k:schedule202611_13d603685ed6a751_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_13d603685ed6a751 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_13d603685ed6a751_lesson ; dct:source k:schedule202611_13d603685ed6a751_source .
+k:schedule202611_4b614278330f4042 a :CourseOffering ; rdfs:label "Интеллектуальные системы · 25222 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_4b614278330f4042_source .
+k:schedule202611_4b614278330f4042_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25222, снимок 12.11.2026"@ru .
+k:schedule202611_4b614278330f4042 dct:source <https://table.nsu.ru/group/25222> .
+<https://table.nsu.ru/group/25222> a :Document ; rdfs:label "Расписание группы 25222"@ru .
+k:schedule202611_4b614278330f4042_teacher a :Participation ; :inProcess k:schedule202611_4b614278330f4042 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_4b614278330f4042_source ; dct:source <https://table.nsu.ru/group/25222> .
+k:discipline_2026_1e8b2fd2c17328ee9d436d32 a :Discipline ; rdfs:label "Интеллектуальные системы"@ru .
+k:schedule202611_4b614278330f4042 :hasDiscipline k:discipline_2026_1e8b2fd2c17328ee9d436d32 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4b614278330f4042 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e8b2fd2c17328ee9d436d32 ; dct:source k:schedule202611_4b614278330f4042_source .
+k:group_2026_0827b76e52ae4474dc2fa0a0 a :Group ; rdfs:label "25222"@ru .
+k:schedule202611_4b614278330f4042 :forGroup k:group_2026_0827b76e52ae4474dc2fa0a0 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4b614278330f4042 ; rdf:predicate :forGroup ; rdf:object k:group_2026_0827b76e52ae4474dc2fa0a0 ; dct:source k:schedule202611_4b614278330f4042_source .
+k:schedule202611_4b614278330f4042_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_4b614278330f4042 :hasLesson k:schedule202611_4b614278330f4042_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_4b614278330f4042 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_4b614278330f4042_lesson ; dct:source k:schedule202611_4b614278330f4042_source .
+k:schedule202611_0cc8ba992a4d7be4 a :CourseOffering ; rdfs:label "Интеллектуальные системы · 25223 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_0cc8ba992a4d7be4_source .
+k:schedule202611_0cc8ba992a4d7be4_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25223, снимок 12.11.2026"@ru .
+k:schedule202611_0cc8ba992a4d7be4 dct:source <https://table.nsu.ru/group/25223> .
+<https://table.nsu.ru/group/25223> a :Document ; rdfs:label "Расписание группы 25223"@ru .
+k:schedule202611_0cc8ba992a4d7be4_teacher a :Participation ; :inProcess k:schedule202611_0cc8ba992a4d7be4 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_0cc8ba992a4d7be4_source ; dct:source <https://table.nsu.ru/group/25223> .
+k:discipline_2026_1e8b2fd2c17328ee9d436d32 a :Discipline ; rdfs:label "Интеллектуальные системы"@ru .
+k:schedule202611_0cc8ba992a4d7be4 :hasDiscipline k:discipline_2026_1e8b2fd2c17328ee9d436d32 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_0cc8ba992a4d7be4 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e8b2fd2c17328ee9d436d32 ; dct:source k:schedule202611_0cc8ba992a4d7be4_source .
+k:group_2026_d6ce900749336badb248e2bc a :Group ; rdfs:label "25223"@ru .
+k:schedule202611_0cc8ba992a4d7be4 :forGroup k:group_2026_d6ce900749336badb248e2bc .
+[] a rdf:Statement ; rdf:subject k:schedule202611_0cc8ba992a4d7be4 ; rdf:predicate :forGroup ; rdf:object k:group_2026_d6ce900749336badb248e2bc ; dct:source k:schedule202611_0cc8ba992a4d7be4_source .
+k:schedule202611_0cc8ba992a4d7be4_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_0cc8ba992a4d7be4 :hasLesson k:schedule202611_0cc8ba992a4d7be4_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_0cc8ba992a4d7be4 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_0cc8ba992a4d7be4_lesson ; dct:source k:schedule202611_0cc8ba992a4d7be4_source .
+k:schedule202611_3e1ad065110fcbca a :CourseOffering ; rdfs:label "Интеллектуальные системы · 25224 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_3e1ad065110fcbca_source .
+k:schedule202611_3e1ad065110fcbca_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25224, снимок 12.11.2026"@ru .
+k:schedule202611_3e1ad065110fcbca dct:source <https://table.nsu.ru/group/25224> .
+<https://table.nsu.ru/group/25224> a :Document ; rdfs:label "Расписание группы 25224"@ru .
+k:schedule202611_3e1ad065110fcbca_teacher a :Participation ; :inProcess k:schedule202611_3e1ad065110fcbca ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_3e1ad065110fcbca_source ; dct:source <https://table.nsu.ru/group/25224> .
+k:discipline_2026_1e8b2fd2c17328ee9d436d32 a :Discipline ; rdfs:label "Интеллектуальные системы"@ru .
+k:schedule202611_3e1ad065110fcbca :hasDiscipline k:discipline_2026_1e8b2fd2c17328ee9d436d32 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_3e1ad065110fcbca ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e8b2fd2c17328ee9d436d32 ; dct:source k:schedule202611_3e1ad065110fcbca_source .
+k:group_2026_a0b6a348fd30094ebd357433 a :Group ; rdfs:label "25224"@ru .
+k:schedule202611_3e1ad065110fcbca :forGroup k:group_2026_a0b6a348fd30094ebd357433 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_3e1ad065110fcbca ; rdf:predicate :forGroup ; rdf:object k:group_2026_a0b6a348fd30094ebd357433 ; dct:source k:schedule202611_3e1ad065110fcbca_source .
+k:schedule202611_3e1ad065110fcbca_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_3e1ad065110fcbca :hasLesson k:schedule202611_3e1ad065110fcbca_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_3e1ad065110fcbca ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_3e1ad065110fcbca_lesson ; dct:source k:schedule202611_3e1ad065110fcbca_source .
+k:schedule202611_018699c755a26ef7 a :CourseOffering ; rdfs:label "Интеллектуальные системы · 25225 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_018699c755a26ef7_source .
+k:schedule202611_018699c755a26ef7_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25225, снимок 12.11.2026"@ru .
+k:schedule202611_018699c755a26ef7 dct:source <https://table.nsu.ru/group/25225> .
+<https://table.nsu.ru/group/25225> a :Document ; rdfs:label "Расписание группы 25225"@ru .
+k:schedule202611_018699c755a26ef7_teacher a :Participation ; :inProcess k:schedule202611_018699c755a26ef7 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_018699c755a26ef7_source ; dct:source <https://table.nsu.ru/group/25225> .
+k:discipline_2026_1e8b2fd2c17328ee9d436d32 a :Discipline ; rdfs:label "Интеллектуальные системы"@ru .
+k:schedule202611_018699c755a26ef7 :hasDiscipline k:discipline_2026_1e8b2fd2c17328ee9d436d32 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_018699c755a26ef7 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_1e8b2fd2c17328ee9d436d32 ; dct:source k:schedule202611_018699c755a26ef7_source .
+k:group_2026_0068c4f5bdda78fa825fc46b a :Group ; rdfs:label "25225"@ru .
+k:schedule202611_018699c755a26ef7 :forGroup k:group_2026_0068c4f5bdda78fa825fc46b .
+[] a rdf:Statement ; rdf:subject k:schedule202611_018699c755a26ef7 ; rdf:predicate :forGroup ; rdf:object k:group_2026_0068c4f5bdda78fa825fc46b ; dct:source k:schedule202611_018699c755a26ef7_source .
+k:schedule202611_018699c755a26ef7_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_018699c755a26ef7 :hasLesson k:schedule202611_018699c755a26ef7_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_018699c755a26ef7 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_018699c755a26ef7_lesson ; dct:source k:schedule202611_018699c755a26ef7_source .
+k:schedule202611_d9aa379454ea3afd a :CourseOffering ; rdfs:label "Логические основы программирования · 25201 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_d9aa379454ea3afd_source .
+k:schedule202611_d9aa379454ea3afd_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25201, снимок 12.11.2026"@ru .
+k:schedule202611_d9aa379454ea3afd dct:source <https://table.nsu.ru/group/25201> .
+<https://table.nsu.ru/group/25201> a :Document ; rdfs:label "Расписание группы 25201"@ru .
+k:schedule202611_d9aa379454ea3afd_teacher a :Participation ; :inProcess k:schedule202611_d9aa379454ea3afd ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_d9aa379454ea3afd_source ; dct:source <https://table.nsu.ru/group/25201> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_d9aa379454ea3afd :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d9aa379454ea3afd ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_d9aa379454ea3afd_source .
+k:group_2026_eb760fdab1ce135efabebecc a :Group ; rdfs:label "25201"@ru .
+k:schedule202611_d9aa379454ea3afd :forGroup k:group_2026_eb760fdab1ce135efabebecc .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d9aa379454ea3afd ; rdf:predicate :forGroup ; rdf:object k:group_2026_eb760fdab1ce135efabebecc ; dct:source k:schedule202611_d9aa379454ea3afd_source .
+k:schedule202611_d9aa379454ea3afd_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_d9aa379454ea3afd :hasLesson k:schedule202611_d9aa379454ea3afd_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d9aa379454ea3afd ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_d9aa379454ea3afd_lesson ; dct:source k:schedule202611_d9aa379454ea3afd_source .
+k:schedule202611_eb1d1a65460f0a69 a :CourseOffering ; rdfs:label "Логические основы программирования · 25202 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_eb1d1a65460f0a69_source .
+k:schedule202611_eb1d1a65460f0a69_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25202, снимок 12.11.2026"@ru .
+k:schedule202611_eb1d1a65460f0a69 dct:source <https://table.nsu.ru/group/25202> .
+<https://table.nsu.ru/group/25202> a :Document ; rdfs:label "Расписание группы 25202"@ru .
+k:schedule202611_eb1d1a65460f0a69_teacher a :Participation ; :inProcess k:schedule202611_eb1d1a65460f0a69 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_eb1d1a65460f0a69_source ; dct:source <https://table.nsu.ru/group/25202> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_eb1d1a65460f0a69 :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_eb1d1a65460f0a69 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_eb1d1a65460f0a69_source .
+k:group_2026_a3f3ce1a4226cfd2307ea4d2 a :Group ; rdfs:label "25202"@ru .
+k:schedule202611_eb1d1a65460f0a69 :forGroup k:group_2026_a3f3ce1a4226cfd2307ea4d2 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_eb1d1a65460f0a69 ; rdf:predicate :forGroup ; rdf:object k:group_2026_a3f3ce1a4226cfd2307ea4d2 ; dct:source k:schedule202611_eb1d1a65460f0a69_source .
+k:schedule202611_eb1d1a65460f0a69_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_eb1d1a65460f0a69 :hasLesson k:schedule202611_eb1d1a65460f0a69_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_eb1d1a65460f0a69 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_eb1d1a65460f0a69_lesson ; dct:source k:schedule202611_eb1d1a65460f0a69_source .
+k:schedule202611_baf9c7a85e652e57 a :CourseOffering ; rdfs:label "Логические основы программирования · 25202 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_baf9c7a85e652e57_source .
+k:schedule202611_baf9c7a85e652e57_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25202, снимок 12.11.2026"@ru .
+k:schedule202611_baf9c7a85e652e57 dct:source <https://table.nsu.ru/group/25202> .
+<https://table.nsu.ru/group/25202> a :Document ; rdfs:label "Расписание группы 25202"@ru .
+k:schedule202611_baf9c7a85e652e57_teacher a :Participation ; :inProcess k:schedule202611_baf9c7a85e652e57 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_baf9c7a85e652e57_source ; dct:source <https://table.nsu.ru/group/25202> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_baf9c7a85e652e57 :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_baf9c7a85e652e57 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_baf9c7a85e652e57_source .
+k:group_2026_a3f3ce1a4226cfd2307ea4d2 a :Group ; rdfs:label "25202"@ru .
+k:schedule202611_baf9c7a85e652e57 :forGroup k:group_2026_a3f3ce1a4226cfd2307ea4d2 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_baf9c7a85e652e57 ; rdf:predicate :forGroup ; rdf:object k:group_2026_a3f3ce1a4226cfd2307ea4d2 ; dct:source k:schedule202611_baf9c7a85e652e57_source .
+k:schedule202611_baf9c7a85e652e57_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_baf9c7a85e652e57 :hasLesson k:schedule202611_baf9c7a85e652e57_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_baf9c7a85e652e57 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_baf9c7a85e652e57_lesson ; dct:source k:schedule202611_baf9c7a85e652e57_source .
+k:schedule202611_b90859376b0d8890 a :CourseOffering ; rdfs:label "Логические основы программирования · 25203 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_b90859376b0d8890_source .
+k:schedule202611_b90859376b0d8890_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25203, снимок 12.11.2026"@ru .
+k:schedule202611_b90859376b0d8890 dct:source <https://table.nsu.ru/group/25203> .
+<https://table.nsu.ru/group/25203> a :Document ; rdfs:label "Расписание группы 25203"@ru .
+k:schedule202611_b90859376b0d8890_teacher a :Participation ; :inProcess k:schedule202611_b90859376b0d8890 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_b90859376b0d8890_source ; dct:source <https://table.nsu.ru/group/25203> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_b90859376b0d8890 :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_b90859376b0d8890 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_b90859376b0d8890_source .
+k:group_2026_1a487aba5d8579c58c11968c a :Group ; rdfs:label "25203"@ru .
+k:schedule202611_b90859376b0d8890 :forGroup k:group_2026_1a487aba5d8579c58c11968c .
+[] a rdf:Statement ; rdf:subject k:schedule202611_b90859376b0d8890 ; rdf:predicate :forGroup ; rdf:object k:group_2026_1a487aba5d8579c58c11968c ; dct:source k:schedule202611_b90859376b0d8890_source .
+k:schedule202611_b90859376b0d8890_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_b90859376b0d8890 :hasLesson k:schedule202611_b90859376b0d8890_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_b90859376b0d8890 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_b90859376b0d8890_lesson ; dct:source k:schedule202611_b90859376b0d8890_source .
+k:schedule202611_ca9c5c93ac681f4f a :CourseOffering ; rdfs:label "Логические основы программирования · 25203 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_ca9c5c93ac681f4f_source .
+k:schedule202611_ca9c5c93ac681f4f_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25203, снимок 12.11.2026"@ru .
+k:schedule202611_ca9c5c93ac681f4f dct:source <https://table.nsu.ru/group/25203> .
+<https://table.nsu.ru/group/25203> a :Document ; rdfs:label "Расписание группы 25203"@ru .
+k:schedule202611_ca9c5c93ac681f4f_teacher a :Participation ; :inProcess k:schedule202611_ca9c5c93ac681f4f ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_ca9c5c93ac681f4f_source ; dct:source <https://table.nsu.ru/group/25203> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_ca9c5c93ac681f4f :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_ca9c5c93ac681f4f ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_ca9c5c93ac681f4f_source .
+k:group_2026_1a487aba5d8579c58c11968c a :Group ; rdfs:label "25203"@ru .
+k:schedule202611_ca9c5c93ac681f4f :forGroup k:group_2026_1a487aba5d8579c58c11968c .
+[] a rdf:Statement ; rdf:subject k:schedule202611_ca9c5c93ac681f4f ; rdf:predicate :forGroup ; rdf:object k:group_2026_1a487aba5d8579c58c11968c ; dct:source k:schedule202611_ca9c5c93ac681f4f_source .
+k:schedule202611_ca9c5c93ac681f4f_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_ca9c5c93ac681f4f :hasLesson k:schedule202611_ca9c5c93ac681f4f_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_ca9c5c93ac681f4f ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_ca9c5c93ac681f4f_lesson ; dct:source k:schedule202611_ca9c5c93ac681f4f_source .
+k:schedule202611_f79fd82a5ee7f962 a :CourseOffering ; rdfs:label "Логические основы программирования · 25204 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_f79fd82a5ee7f962_source .
+k:schedule202611_f79fd82a5ee7f962_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25204, снимок 12.11.2026"@ru .
+k:schedule202611_f79fd82a5ee7f962 dct:source <https://table.nsu.ru/group/25204> .
+<https://table.nsu.ru/group/25204> a :Document ; rdfs:label "Расписание группы 25204"@ru .
+k:schedule202611_f79fd82a5ee7f962_teacher a :Participation ; :inProcess k:schedule202611_f79fd82a5ee7f962 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_f79fd82a5ee7f962_source ; dct:source <https://table.nsu.ru/group/25204> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_f79fd82a5ee7f962 :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_f79fd82a5ee7f962 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_f79fd82a5ee7f962_source .
+k:group_2026_e44805f3d0a6e7a169063520 a :Group ; rdfs:label "25204"@ru .
+k:schedule202611_f79fd82a5ee7f962 :forGroup k:group_2026_e44805f3d0a6e7a169063520 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_f79fd82a5ee7f962 ; rdf:predicate :forGroup ; rdf:object k:group_2026_e44805f3d0a6e7a169063520 ; dct:source k:schedule202611_f79fd82a5ee7f962_source .
+k:schedule202611_f79fd82a5ee7f962_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_f79fd82a5ee7f962 :hasLesson k:schedule202611_f79fd82a5ee7f962_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_f79fd82a5ee7f962 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_f79fd82a5ee7f962_lesson ; dct:source k:schedule202611_f79fd82a5ee7f962_source .
+k:schedule202611_60c4ea979fc40a7b a :CourseOffering ; rdfs:label "Логические основы программирования · 25205 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_60c4ea979fc40a7b_source .
+k:schedule202611_60c4ea979fc40a7b_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25205, снимок 12.11.2026"@ru .
+k:schedule202611_60c4ea979fc40a7b dct:source <https://table.nsu.ru/group/25205> .
+<https://table.nsu.ru/group/25205> a :Document ; rdfs:label "Расписание группы 25205"@ru .
+k:schedule202611_60c4ea979fc40a7b_teacher a :Participation ; :inProcess k:schedule202611_60c4ea979fc40a7b ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_60c4ea979fc40a7b_source ; dct:source <https://table.nsu.ru/group/25205> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_60c4ea979fc40a7b :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_60c4ea979fc40a7b ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_60c4ea979fc40a7b_source .
+k:group_2026_b1dd2abce23a2236194b0273 a :Group ; rdfs:label "25205"@ru .
+k:schedule202611_60c4ea979fc40a7b :forGroup k:group_2026_b1dd2abce23a2236194b0273 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_60c4ea979fc40a7b ; rdf:predicate :forGroup ; rdf:object k:group_2026_b1dd2abce23a2236194b0273 ; dct:source k:schedule202611_60c4ea979fc40a7b_source .
+k:schedule202611_60c4ea979fc40a7b_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_60c4ea979fc40a7b :hasLesson k:schedule202611_60c4ea979fc40a7b_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_60c4ea979fc40a7b ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_60c4ea979fc40a7b_lesson ; dct:source k:schedule202611_60c4ea979fc40a7b_source .
+k:schedule202611_bcd374719951b892 a :CourseOffering ; rdfs:label "Логические основы программирования · 25206 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_bcd374719951b892_source .
+k:schedule202611_bcd374719951b892_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25206, снимок 12.11.2026"@ru .
+k:schedule202611_bcd374719951b892 dct:source <https://table.nsu.ru/group/25206> .
+<https://table.nsu.ru/group/25206> a :Document ; rdfs:label "Расписание группы 25206"@ru .
+k:schedule202611_bcd374719951b892_teacher a :Participation ; :inProcess k:schedule202611_bcd374719951b892 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_bcd374719951b892_source ; dct:source <https://table.nsu.ru/group/25206> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_bcd374719951b892 :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_bcd374719951b892 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_bcd374719951b892_source .
+k:group_2026_2c0c3df728078445458d47d1 a :Group ; rdfs:label "25206"@ru .
+k:schedule202611_bcd374719951b892 :forGroup k:group_2026_2c0c3df728078445458d47d1 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_bcd374719951b892 ; rdf:predicate :forGroup ; rdf:object k:group_2026_2c0c3df728078445458d47d1 ; dct:source k:schedule202611_bcd374719951b892_source .
+k:schedule202611_bcd374719951b892_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_bcd374719951b892 :hasLesson k:schedule202611_bcd374719951b892_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_bcd374719951b892 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_bcd374719951b892_lesson ; dct:source k:schedule202611_bcd374719951b892_source .
+k:schedule202611_bb1fc60b667d3c25 a :CourseOffering ; rdfs:label "Логические основы программирования · 25207 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_bb1fc60b667d3c25_source .
+k:schedule202611_bb1fc60b667d3c25_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25207, снимок 12.11.2026"@ru .
+k:schedule202611_bb1fc60b667d3c25 dct:source <https://table.nsu.ru/group/25207> .
+<https://table.nsu.ru/group/25207> a :Document ; rdfs:label "Расписание группы 25207"@ru .
+k:schedule202611_bb1fc60b667d3c25_teacher a :Participation ; :inProcess k:schedule202611_bb1fc60b667d3c25 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_bb1fc60b667d3c25_source ; dct:source <https://table.nsu.ru/group/25207> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_bb1fc60b667d3c25 :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_bb1fc60b667d3c25 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_bb1fc60b667d3c25_source .
+k:group_2026_af5ece405d6cd7b73d07228f a :Group ; rdfs:label "25207"@ru .
+k:schedule202611_bb1fc60b667d3c25 :forGroup k:group_2026_af5ece405d6cd7b73d07228f .
+[] a rdf:Statement ; rdf:subject k:schedule202611_bb1fc60b667d3c25 ; rdf:predicate :forGroup ; rdf:object k:group_2026_af5ece405d6cd7b73d07228f ; dct:source k:schedule202611_bb1fc60b667d3c25_source .
+k:schedule202611_bb1fc60b667d3c25_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_bb1fc60b667d3c25 :hasLesson k:schedule202611_bb1fc60b667d3c25_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_bb1fc60b667d3c25 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_bb1fc60b667d3c25_lesson ; dct:source k:schedule202611_bb1fc60b667d3c25_source .
+k:schedule202611_058112710d4559af a :CourseOffering ; rdfs:label "Логические основы программирования · 25208 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_058112710d4559af_source .
+k:schedule202611_058112710d4559af_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25208, снимок 12.11.2026"@ru .
+k:schedule202611_058112710d4559af dct:source <https://table.nsu.ru/group/25208> .
+<https://table.nsu.ru/group/25208> a :Document ; rdfs:label "Расписание группы 25208"@ru .
+k:schedule202611_058112710d4559af_teacher a :Participation ; :inProcess k:schedule202611_058112710d4559af ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_058112710d4559af_source ; dct:source <https://table.nsu.ru/group/25208> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_058112710d4559af :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_058112710d4559af ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_058112710d4559af_source .
+k:group_2026_b0c9e7a9e1f907bf5467b751 a :Group ; rdfs:label "25208"@ru .
+k:schedule202611_058112710d4559af :forGroup k:group_2026_b0c9e7a9e1f907bf5467b751 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_058112710d4559af ; rdf:predicate :forGroup ; rdf:object k:group_2026_b0c9e7a9e1f907bf5467b751 ; dct:source k:schedule202611_058112710d4559af_source .
+k:schedule202611_058112710d4559af_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_058112710d4559af :hasLesson k:schedule202611_058112710d4559af_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_058112710d4559af ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_058112710d4559af_lesson ; dct:source k:schedule202611_058112710d4559af_source .
+k:schedule202611_c554c1af25fc7330 a :CourseOffering ; rdfs:label "Логические основы программирования · 25209 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_c554c1af25fc7330_source .
+k:schedule202611_c554c1af25fc7330_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25209, снимок 12.11.2026"@ru .
+k:schedule202611_c554c1af25fc7330 dct:source <https://table.nsu.ru/group/25209> .
+<https://table.nsu.ru/group/25209> a :Document ; rdfs:label "Расписание группы 25209"@ru .
+k:schedule202611_c554c1af25fc7330_teacher a :Participation ; :inProcess k:schedule202611_c554c1af25fc7330 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_c554c1af25fc7330_source ; dct:source <https://table.nsu.ru/group/25209> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_c554c1af25fc7330 :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_c554c1af25fc7330 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_c554c1af25fc7330_source .
+k:group_2026_dac1a308f9442d187b185d5d a :Group ; rdfs:label "25209"@ru .
+k:schedule202611_c554c1af25fc7330 :forGroup k:group_2026_dac1a308f9442d187b185d5d .
+[] a rdf:Statement ; rdf:subject k:schedule202611_c554c1af25fc7330 ; rdf:predicate :forGroup ; rdf:object k:group_2026_dac1a308f9442d187b185d5d ; dct:source k:schedule202611_c554c1af25fc7330_source .
+k:schedule202611_c554c1af25fc7330_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_c554c1af25fc7330 :hasLesson k:schedule202611_c554c1af25fc7330_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_c554c1af25fc7330 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_c554c1af25fc7330_lesson ; dct:source k:schedule202611_c554c1af25fc7330_source .
+k:schedule202611_2677159593a2b133 a :CourseOffering ; rdfs:label "Логические основы программирования · 25210 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_2677159593a2b133_source .
+k:schedule202611_2677159593a2b133_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25210, снимок 12.11.2026"@ru .
+k:schedule202611_2677159593a2b133 dct:source <https://table.nsu.ru/group/25210> .
+<https://table.nsu.ru/group/25210> a :Document ; rdfs:label "Расписание группы 25210"@ru .
+k:schedule202611_2677159593a2b133_teacher a :Participation ; :inProcess k:schedule202611_2677159593a2b133 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_2677159593a2b133_source ; dct:source <https://table.nsu.ru/group/25210> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_2677159593a2b133 :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2677159593a2b133 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_2677159593a2b133_source .
+k:group_2026_eb876e8b6fd0ac2dae3f9541 a :Group ; rdfs:label "25210"@ru .
+k:schedule202611_2677159593a2b133 :forGroup k:group_2026_eb876e8b6fd0ac2dae3f9541 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2677159593a2b133 ; rdf:predicate :forGroup ; rdf:object k:group_2026_eb876e8b6fd0ac2dae3f9541 ; dct:source k:schedule202611_2677159593a2b133_source .
+k:schedule202611_2677159593a2b133_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_2677159593a2b133 :hasLesson k:schedule202611_2677159593a2b133_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_2677159593a2b133 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_2677159593a2b133_lesson ; dct:source k:schedule202611_2677159593a2b133_source .
+k:schedule202611_1468555cf847082c a :CourseOffering ; rdfs:label "Логические основы программирования · 25211 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_1468555cf847082c_source .
+k:schedule202611_1468555cf847082c_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25211, снимок 12.11.2026"@ru .
+k:schedule202611_1468555cf847082c dct:source <https://table.nsu.ru/group/25211> .
+<https://table.nsu.ru/group/25211> a :Document ; rdfs:label "Расписание группы 25211"@ru .
+k:schedule202611_1468555cf847082c_teacher a :Participation ; :inProcess k:schedule202611_1468555cf847082c ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_1468555cf847082c_source ; dct:source <https://table.nsu.ru/group/25211> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_1468555cf847082c :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_1468555cf847082c ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_1468555cf847082c_source .
+k:group_2026_3af70301776c1db7bb8d3da2 a :Group ; rdfs:label "25211"@ru .
+k:schedule202611_1468555cf847082c :forGroup k:group_2026_3af70301776c1db7bb8d3da2 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_1468555cf847082c ; rdf:predicate :forGroup ; rdf:object k:group_2026_3af70301776c1db7bb8d3da2 ; dct:source k:schedule202611_1468555cf847082c_source .
+k:schedule202611_1468555cf847082c_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_1468555cf847082c :hasLesson k:schedule202611_1468555cf847082c_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_1468555cf847082c ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_1468555cf847082c_lesson ; dct:source k:schedule202611_1468555cf847082c_source .
+k:schedule202611_68c9fdf2867315c2 a :CourseOffering ; rdfs:label "Логические основы программирования · 25212 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_68c9fdf2867315c2_source .
+k:schedule202611_68c9fdf2867315c2_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25212, снимок 12.11.2026"@ru .
+k:schedule202611_68c9fdf2867315c2 dct:source <https://table.nsu.ru/group/25212> .
+<https://table.nsu.ru/group/25212> a :Document ; rdfs:label "Расписание группы 25212"@ru .
+k:schedule202611_68c9fdf2867315c2_teacher a :Participation ; :inProcess k:schedule202611_68c9fdf2867315c2 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_68c9fdf2867315c2_source ; dct:source <https://table.nsu.ru/group/25212> .
+k:discipline_2026_316980738d014d1585cee1c6 a :Discipline ; rdfs:label "Логические основы программирования"@ru .
+k:schedule202611_68c9fdf2867315c2 :hasDiscipline k:discipline_2026_316980738d014d1585cee1c6 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_68c9fdf2867315c2 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_316980738d014d1585cee1c6 ; dct:source k:schedule202611_68c9fdf2867315c2_source .
+k:group_2026_09942c2c38b1b7a66a3c1470 a :Group ; rdfs:label "25212"@ru .
+k:schedule202611_68c9fdf2867315c2 :forGroup k:group_2026_09942c2c38b1b7a66a3c1470 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_68c9fdf2867315c2 ; rdf:predicate :forGroup ; rdf:object k:group_2026_09942c2c38b1b7a66a3c1470 ; dct:source k:schedule202611_68c9fdf2867315c2_source .
+k:schedule202611_68c9fdf2867315c2_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_68c9fdf2867315c2 :hasLesson k:schedule202611_68c9fdf2867315c2_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_68c9fdf2867315c2 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_68c9fdf2867315c2_lesson ; dct:source k:schedule202611_68c9fdf2867315c2_source .
+k:schedule202611_47467558dd23ed76 a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26205 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_47467558dd23ed76_source .
+k:schedule202611_47467558dd23ed76_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 26205, снимок 12.11.2026"@ru .
+k:schedule202611_47467558dd23ed76 dct:source <https://table.nsu.ru/group/26205> .
+<https://table.nsu.ru/group/26205> a :Document ; rdfs:label "Расписание группы 26205"@ru .
+k:schedule202611_47467558dd23ed76_teacher a :Participation ; :inProcess k:schedule202611_47467558dd23ed76 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_47467558dd23ed76_source ; dct:source <https://table.nsu.ru/group/26205> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_47467558dd23ed76 :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_47467558dd23ed76 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_47467558dd23ed76_source .
+k:group_2026_f83b27c3568d79e686422908 a :Group ; rdfs:label "26205"@ru .
+k:schedule202611_47467558dd23ed76 :forGroup k:group_2026_f83b27c3568d79e686422908 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_47467558dd23ed76 ; rdf:predicate :forGroup ; rdf:object k:group_2026_f83b27c3568d79e686422908 ; dct:source k:schedule202611_47467558dd23ed76_source .
+k:schedule202611_47467558dd23ed76_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_47467558dd23ed76 :hasLesson k:schedule202611_47467558dd23ed76_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_47467558dd23ed76 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_47467558dd23ed76_lesson ; dct:source k:schedule202611_47467558dd23ed76_source .
+k:schedule202611_d6105a722680f490 a :CourseOffering ; rdfs:label "Математическая логика и теория алгоритмов · 26206 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_d6105a722680f490_source .
+k:schedule202611_d6105a722680f490_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 26206, снимок 12.11.2026"@ru .
+k:schedule202611_d6105a722680f490 dct:source <https://table.nsu.ru/group/26206> .
+<https://table.nsu.ru/group/26206> a :Document ; rdfs:label "Расписание группы 26206"@ru .
+k:schedule202611_d6105a722680f490_teacher a :Participation ; :inProcess k:schedule202611_d6105a722680f490 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_d6105a722680f490_source ; dct:source <https://table.nsu.ru/group/26206> .
+k:discipline_2026_047e4617d44842dd06b05f59 a :Discipline ; rdfs:label "Математическая логика и теория алгоритмов"@ru .
+k:schedule202611_d6105a722680f490 :hasDiscipline k:discipline_2026_047e4617d44842dd06b05f59 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d6105a722680f490 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_047e4617d44842dd06b05f59 ; dct:source k:schedule202611_d6105a722680f490_source .
+k:group_2026_656fc73038c63579d6db6ab5 a :Group ; rdfs:label "26206"@ru .
+k:schedule202611_d6105a722680f490 :forGroup k:group_2026_656fc73038c63579d6db6ab5 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d6105a722680f490 ; rdf:predicate :forGroup ; rdf:object k:group_2026_656fc73038c63579d6db6ab5 ; dct:source k:schedule202611_d6105a722680f490_source .
+k:schedule202611_d6105a722680f490_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_d6105a722680f490 :hasLesson k:schedule202611_d6105a722680f490_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_d6105a722680f490 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_d6105a722680f490_lesson ; dct:source k:schedule202611_d6105a722680f490_source .
+k:schedule202611_0acae71a51f1ad31 a :CourseOffering ; rdfs:label "Нечёткие модели и теория мягких вычислений · 25221 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_0acae71a51f1ad31_source .
+k:schedule202611_0acae71a51f1ad31_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25221, снимок 12.11.2026"@ru .
+k:schedule202611_0acae71a51f1ad31 dct:source <https://table.nsu.ru/group/25221> .
+<https://table.nsu.ru/group/25221> a :Document ; rdfs:label "Расписание группы 25221"@ru .
+k:schedule202611_0acae71a51f1ad31_teacher a :Participation ; :inProcess k:schedule202611_0acae71a51f1ad31 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_0acae71a51f1ad31_source ; dct:source <https://table.nsu.ru/group/25221> .
+k:discipline_2026_3f57150eccf58d15a393613a a :Discipline ; rdfs:label "Нечёткие модели и теория мягких вычислений"@ru .
+k:schedule202611_0acae71a51f1ad31 :hasDiscipline k:discipline_2026_3f57150eccf58d15a393613a .
+[] a rdf:Statement ; rdf:subject k:schedule202611_0acae71a51f1ad31 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_3f57150eccf58d15a393613a ; dct:source k:schedule202611_0acae71a51f1ad31_source .
+k:group_2026_0a2891b0ab3e7d2a3747cf6e a :Group ; rdfs:label "25221"@ru .
+k:schedule202611_0acae71a51f1ad31 :forGroup k:group_2026_0a2891b0ab3e7d2a3747cf6e .
+[] a rdf:Statement ; rdf:subject k:schedule202611_0acae71a51f1ad31 ; rdf:predicate :forGroup ; rdf:object k:group_2026_0a2891b0ab3e7d2a3747cf6e ; dct:source k:schedule202611_0acae71a51f1ad31_source .
+k:schedule202611_0acae71a51f1ad31_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_0acae71a51f1ad31 :hasLesson k:schedule202611_0acae71a51f1ad31_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_0acae71a51f1ad31 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_0acae71a51f1ad31_lesson ; dct:source k:schedule202611_0acae71a51f1ad31_source .
+k:schedule202611_10874c231836e491 a :CourseOffering ; rdfs:label "Нечёткие модели и теория мягких вычислений · 25221 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_10874c231836e491_source .
+k:schedule202611_10874c231836e491_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25221, снимок 12.11.2026"@ru .
+k:schedule202611_10874c231836e491 dct:source <https://table.nsu.ru/group/25221> .
+<https://table.nsu.ru/group/25221> a :Document ; rdfs:label "Расписание группы 25221"@ru .
+k:schedule202611_10874c231836e491_teacher a :Participation ; :inProcess k:schedule202611_10874c231836e491 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_10874c231836e491_source ; dct:source <https://table.nsu.ru/group/25221> .
+k:discipline_2026_3f57150eccf58d15a393613a a :Discipline ; rdfs:label "Нечёткие модели и теория мягких вычислений"@ru .
+k:schedule202611_10874c231836e491 :hasDiscipline k:discipline_2026_3f57150eccf58d15a393613a .
+[] a rdf:Statement ; rdf:subject k:schedule202611_10874c231836e491 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_3f57150eccf58d15a393613a ; dct:source k:schedule202611_10874c231836e491_source .
+k:group_2026_0a2891b0ab3e7d2a3747cf6e a :Group ; rdfs:label "25221"@ru .
+k:schedule202611_10874c231836e491 :forGroup k:group_2026_0a2891b0ab3e7d2a3747cf6e .
+[] a rdf:Statement ; rdf:subject k:schedule202611_10874c231836e491 ; rdf:predicate :forGroup ; rdf:object k:group_2026_0a2891b0ab3e7d2a3747cf6e ; dct:source k:schedule202611_10874c231836e491_source .
+k:schedule202611_10874c231836e491_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_10874c231836e491 :hasLesson k:schedule202611_10874c231836e491_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_10874c231836e491 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_10874c231836e491_lesson ; dct:source k:schedule202611_10874c231836e491_source .
+k:schedule202611_38c04f90d8dcd640 a :CourseOffering ; rdfs:label "Нечёткие модели и теория мягких вычислений · 25222 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_38c04f90d8dcd640_source .
+k:schedule202611_38c04f90d8dcd640_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25222, снимок 12.11.2026"@ru .
+k:schedule202611_38c04f90d8dcd640 dct:source <https://table.nsu.ru/group/25222> .
+<https://table.nsu.ru/group/25222> a :Document ; rdfs:label "Расписание группы 25222"@ru .
+k:schedule202611_38c04f90d8dcd640_teacher a :Participation ; :inProcess k:schedule202611_38c04f90d8dcd640 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_38c04f90d8dcd640_source ; dct:source <https://table.nsu.ru/group/25222> .
+k:discipline_2026_3f57150eccf58d15a393613a a :Discipline ; rdfs:label "Нечёткие модели и теория мягких вычислений"@ru .
+k:schedule202611_38c04f90d8dcd640 :hasDiscipline k:discipline_2026_3f57150eccf58d15a393613a .
+[] a rdf:Statement ; rdf:subject k:schedule202611_38c04f90d8dcd640 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_3f57150eccf58d15a393613a ; dct:source k:schedule202611_38c04f90d8dcd640_source .
+k:group_2026_0827b76e52ae4474dc2fa0a0 a :Group ; rdfs:label "25222"@ru .
+k:schedule202611_38c04f90d8dcd640 :forGroup k:group_2026_0827b76e52ae4474dc2fa0a0 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_38c04f90d8dcd640 ; rdf:predicate :forGroup ; rdf:object k:group_2026_0827b76e52ae4474dc2fa0a0 ; dct:source k:schedule202611_38c04f90d8dcd640_source .
+k:schedule202611_38c04f90d8dcd640_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_38c04f90d8dcd640 :hasLesson k:schedule202611_38c04f90d8dcd640_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_38c04f90d8dcd640 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_38c04f90d8dcd640_lesson ; dct:source k:schedule202611_38c04f90d8dcd640_source .
+k:schedule202611_c8b7d6733edf7317 a :CourseOffering ; rdfs:label "Нечёткие модели и теория мягких вычислений · 25222 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_c8b7d6733edf7317_source .
+k:schedule202611_c8b7d6733edf7317_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25222, снимок 12.11.2026"@ru .
+k:schedule202611_c8b7d6733edf7317 dct:source <https://table.nsu.ru/group/25222> .
+<https://table.nsu.ru/group/25222> a :Document ; rdfs:label "Расписание группы 25222"@ru .
+k:schedule202611_c8b7d6733edf7317_teacher a :Participation ; :inProcess k:schedule202611_c8b7d6733edf7317 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_c8b7d6733edf7317_source ; dct:source <https://table.nsu.ru/group/25222> .
+k:discipline_2026_3f57150eccf58d15a393613a a :Discipline ; rdfs:label "Нечёткие модели и теория мягких вычислений"@ru .
+k:schedule202611_c8b7d6733edf7317 :hasDiscipline k:discipline_2026_3f57150eccf58d15a393613a .
+[] a rdf:Statement ; rdf:subject k:schedule202611_c8b7d6733edf7317 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_3f57150eccf58d15a393613a ; dct:source k:schedule202611_c8b7d6733edf7317_source .
+k:group_2026_0827b76e52ae4474dc2fa0a0 a :Group ; rdfs:label "25222"@ru .
+k:schedule202611_c8b7d6733edf7317 :forGroup k:group_2026_0827b76e52ae4474dc2fa0a0 .
+[] a rdf:Statement ; rdf:subject k:schedule202611_c8b7d6733edf7317 ; rdf:predicate :forGroup ; rdf:object k:group_2026_0827b76e52ae4474dc2fa0a0 ; dct:source k:schedule202611_c8b7d6733edf7317_source .
+k:schedule202611_c8b7d6733edf7317_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_c8b7d6733edf7317 :hasLesson k:schedule202611_c8b7d6733edf7317_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_c8b7d6733edf7317 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_c8b7d6733edf7317_lesson ; dct:source k:schedule202611_c8b7d6733edf7317_source .
+k:schedule202611_b03af730ca58cd3f a :CourseOffering ; rdfs:label "Нечёткие модели и теория мягких вычислений · 25223 · лекция"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_b03af730ca58cd3f_source .
+k:schedule202611_b03af730ca58cd3f_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25223, снимок 12.11.2026"@ru .
+k:schedule202611_b03af730ca58cd3f dct:source <https://table.nsu.ru/group/25223> .
+<https://table.nsu.ru/group/25223> a :Document ; rdfs:label "Расписание группы 25223"@ru .
+k:schedule202611_b03af730ca58cd3f_teacher a :Participation ; :inProcess k:schedule202611_b03af730ca58cd3f ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_b03af730ca58cd3f_source ; dct:source <https://table.nsu.ru/group/25223> .
+k:discipline_2026_3f57150eccf58d15a393613a a :Discipline ; rdfs:label "Нечёткие модели и теория мягких вычислений"@ru .
+k:schedule202611_b03af730ca58cd3f :hasDiscipline k:discipline_2026_3f57150eccf58d15a393613a .
+[] a rdf:Statement ; rdf:subject k:schedule202611_b03af730ca58cd3f ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_3f57150eccf58d15a393613a ; dct:source k:schedule202611_b03af730ca58cd3f_source .
+k:group_2026_d6ce900749336badb248e2bc a :Group ; rdfs:label "25223"@ru .
+k:schedule202611_b03af730ca58cd3f :forGroup k:group_2026_d6ce900749336badb248e2bc .
+[] a rdf:Statement ; rdf:subject k:schedule202611_b03af730ca58cd3f ; rdf:predicate :forGroup ; rdf:object k:group_2026_d6ce900749336badb248e2bc ; dct:source k:schedule202611_b03af730ca58cd3f_source .
+k:schedule202611_b03af730ca58cd3f_lesson a :Lesson ; rdfs:label "лекция"@ru .
+k:schedule202611_b03af730ca58cd3f :hasLesson k:schedule202611_b03af730ca58cd3f_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_b03af730ca58cd3f ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_b03af730ca58cd3f_lesson ; dct:source k:schedule202611_b03af730ca58cd3f_source .
+k:schedule202611_5acabe44bbd16071 a :CourseOffering ; rdfs:label "Нечёткие модели и теория мягких вычислений · 25223 · практическое занятие"@ru ; :inDepartment k:koi ; dct:source k:schedule202611_5acabe44bbd16071_source .
+k:schedule202611_5acabe44bbd16071_source a :Document ; rdfs:label "Расписание преподавателя НГУ"@ru ; dct:date "2026"^^xsd:gYear ; dct:identifier <https://table.nsu.ru/teacher/11cab425-0784-11e6-8153-000c29b4927a> ; dct:description "Группа 25223, снимок 12.11.2026"@ru .
+k:schedule202611_5acabe44bbd16071 dct:source <https://table.nsu.ru/group/25223> .
+<https://table.nsu.ru/group/25223> a :Document ; rdfs:label "Расписание группы 25223"@ru .
+k:schedule202611_5acabe44bbd16071_teacher a :Participation ; :inProcess k:schedule202611_5acabe44bbd16071 ; :inRole k:teacher ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:schedule202611_5acabe44bbd16071_source ; dct:source <https://table.nsu.ru/group/25223> .
+k:discipline_2026_3f57150eccf58d15a393613a a :Discipline ; rdfs:label "Нечёткие модели и теория мягких вычислений"@ru .
+k:schedule202611_5acabe44bbd16071 :hasDiscipline k:discipline_2026_3f57150eccf58d15a393613a .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5acabe44bbd16071 ; rdf:predicate :hasDiscipline ; rdf:object k:discipline_2026_3f57150eccf58d15a393613a ; dct:source k:schedule202611_5acabe44bbd16071_source .
+k:group_2026_d6ce900749336badb248e2bc a :Group ; rdfs:label "25223"@ru .
+k:schedule202611_5acabe44bbd16071 :forGroup k:group_2026_d6ce900749336badb248e2bc .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5acabe44bbd16071 ; rdf:predicate :forGroup ; rdf:object k:group_2026_d6ce900749336badb248e2bc ; dct:source k:schedule202611_5acabe44bbd16071_source .
+k:schedule202611_5acabe44bbd16071_lesson a :Lesson ; rdfs:label "практическое занятие"@ru .
+k:schedule202611_5acabe44bbd16071 :hasLesson k:schedule202611_5acabe44bbd16071_lesson .
+[] a rdf:Statement ; rdf:subject k:schedule202611_5acabe44bbd16071 ; rdf:predicate :hasLesson ; rdf:object k:schedule202611_5acabe44bbd16071_lesson ; dct:source k:schedule202611_5acabe44bbd16071_source .
+k:prediploma92 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 92–99 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma92_source .
+k:prediploma92_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 92–99 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma92_universitySupervisor a :Participation ; :inProcess k:prediploma92 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:prediploma92_source .
+k:prediploma92_hostSupervisor a :Participation ; :inProcess k:prediploma92 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma92_source .
+k:prediploma92_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma92 :practiceKind k:prediploma92_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma92 ; rdf:predicate :practiceKind ; rdf:object k:prediploma92_kind ; dct:source k:prediploma92_source .
+k:prediploma100 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 100–107 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma100_source .
+k:prediploma100_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 100–107 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma100_universitySupervisor a :Participation ; :inProcess k:prediploma100 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma100_source .
+k:prediploma100_hostSupervisor a :Participation ; :inProcess k:prediploma100 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma100_source .
+k:prediploma100_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma100 :practiceKind k:prediploma100_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma100 ; rdf:predicate :practiceKind ; rdf:object k:prediploma100_kind ; dct:source k:prediploma100_source .
+k:prediploma108 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 108–115 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma108_source .
+k:prediploma108_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 108–115 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma108_universitySupervisor a :Participation ; :inProcess k:prediploma108 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma108_source .
+k:prediploma108_hostSupervisor a :Participation ; :inProcess k:prediploma108 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma108_source .
+k:prediploma108_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma108 :practiceKind k:prediploma108_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma108 ; rdf:predicate :practiceKind ; rdf:object k:prediploma108_kind ; dct:source k:prediploma108_source .
+k:prediploma116 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 116–123 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma116_source .
+k:prediploma116_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 116–123 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma116_universitySupervisor a :Participation ; :inProcess k:prediploma116 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma116_source .
+k:prediploma116_hostSupervisor a :Participation ; :inProcess k:prediploma116 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma116_source .
+k:prediploma116_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma116 :practiceKind k:prediploma116_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma116 ; rdf:predicate :practiceKind ; rdf:object k:prediploma116_kind ; dct:source k:prediploma116_source .
+k:prediploma124 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 124–131 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma124_source .
+k:prediploma124_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 124–131 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma124_universitySupervisor a :Participation ; :inProcess k:prediploma124 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:prediploma124_source .
+k:prediploma124_hostSupervisor a :Participation ; :inProcess k:prediploma124 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma124_source .
+k:prediploma124_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma124 :practiceKind k:prediploma124_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma124 ; rdf:predicate :practiceKind ; rdf:object k:prediploma124_kind ; dct:source k:prediploma124_source .
+k:prediploma132 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 132–139 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma132_source .
+k:prediploma132_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 132–139 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma132_universitySupervisor a :Participation ; :inProcess k:prediploma132 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma132_source .
+k:prediploma132_hostSupervisor a :Participation ; :inProcess k:prediploma132 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma132_source .
+k:prediploma132_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma132 :practiceKind k:prediploma132_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma132 ; rdf:predicate :practiceKind ; rdf:object k:prediploma132_kind ; dct:source k:prediploma132_source .
+k:prediploma140 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 140–147 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma140_source .
+k:prediploma140_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 140–147 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma140_universitySupervisor a :Participation ; :inProcess k:prediploma140 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:prediploma140_source .
+k:prediploma140_hostSupervisor a :Participation ; :inProcess k:prediploma140 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma140_source .
+k:prediploma140_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma140 :practiceKind k:prediploma140_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma140 ; rdf:predicate :practiceKind ; rdf:object k:prediploma140_kind ; dct:source k:prediploma140_source .
+k:prediploma148 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 148–155 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma148_source .
+k:prediploma148_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 148–155 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma148_universitySupervisor a :Participation ; :inProcess k:prediploma148 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:prediploma148_source .
+k:prediploma148_hostSupervisor a :Participation ; :inProcess k:prediploma148 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma148_source .
+k:prediploma148_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma148 :practiceKind k:prediploma148_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma148 ; rdf:predicate :practiceKind ; rdf:object k:prediploma148_kind ; dct:source k:prediploma148_source .
+k:prediploma156 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 156–163 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma156_source .
+k:prediploma156_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 156–163 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma156_universitySupervisor a :Participation ; :inProcess k:prediploma156 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:prediploma156_source .
+k:prediploma156_hostSupervisor a :Participation ; :inProcess k:prediploma156 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma156_source .
+k:prediploma156_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma156 :practiceKind k:prediploma156_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma156 ; rdf:predicate :practiceKind ; rdf:object k:prediploma156_kind ; dct:source k:prediploma156_source .
+k:prediploma164 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 164–171 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma164_source .
+k:prediploma164_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 164–171 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma164_universitySupervisor a :Participation ; :inProcess k:prediploma164 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:prediploma164_source .
+k:prediploma164_hostSupervisor a :Participation ; :inProcess k:prediploma164 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma164_source .
+k:prediploma164_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma164 :practiceKind k:prediploma164_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma164 ; rdf:predicate :practiceKind ; rdf:object k:prediploma164_kind ; dct:source k:prediploma164_source .
+k:prediploma184 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 184–191 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma184_source .
+k:prediploma184_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 184–191 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma184_universitySupervisor a :Participation ; :inProcess k:prediploma184 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:prediploma184_source .
+k:prediploma184_hostSupervisor a :Participation ; :inProcess k:prediploma184 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma184_source .
+k:prediploma184_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma184 :practiceKind k:prediploma184_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma184 ; rdf:predicate :practiceKind ; rdf:object k:prediploma184_kind ; dct:source k:prediploma184_source .
+k:prediploma192 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 192–199 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma192_source .
+k:prediploma192_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 192–199 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma192_universitySupervisor a :Participation ; :inProcess k:prediploma192 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma192_source .
+k:prediploma192_hostSupervisor a :Participation ; :inProcess k:prediploma192 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma192_source .
+k:prediploma192_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma192 :practiceKind k:prediploma192_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma192 ; rdf:predicate :practiceKind ; rdf:object k:prediploma192_kind ; dct:source k:prediploma192_source .
+k:prediploma200 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 200–207 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma200_source .
+k:prediploma200_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 200–207 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma200_universitySupervisor a :Participation ; :inProcess k:prediploma200 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma200_source .
+k:prediploma200_hostSupervisor a :Participation ; :inProcess k:prediploma200 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma200_source .
+k:prediploma200_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma200 :practiceKind k:prediploma200_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma200 ; rdf:predicate :practiceKind ; rdf:object k:prediploma200_kind ; dct:source k:prediploma200_source .
+k:prediploma208 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 208–215 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma208_source .
+k:prediploma208_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 208–215 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma208_universitySupervisor a :Participation ; :inProcess k:prediploma208 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma208_source .
+k:prediploma208_hostSupervisor a :Participation ; :inProcess k:prediploma208 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma208_source .
+k:prediploma208_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma208 :practiceKind k:prediploma208_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma208 ; rdf:predicate :practiceKind ; rdf:object k:prediploma208_kind ; dct:source k:prediploma208_source .
+k:prediploma216 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 216–223 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma216_source .
+k:prediploma216_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 216–223 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma216_universitySupervisor a :Participation ; :inProcess k:prediploma216 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma216_source .
+k:prediploma216_hostSupervisor a :Participation ; :inProcess k:prediploma216 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma216_source .
+k:prediploma216_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma216 :practiceKind k:prediploma216_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma216 ; rdf:predicate :practiceKind ; rdf:object k:prediploma216_kind ; dct:source k:prediploma216_source .
+k:prediploma224 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 224–231 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma224_source .
+k:prediploma224_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 224–231 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma224_universitySupervisor a :Participation ; :inProcess k:prediploma224 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma224_source .
+k:prediploma224_hostSupervisor a :Participation ; :inProcess k:prediploma224 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma224_source .
+k:prediploma224_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma224 :practiceKind k:prediploma224_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma224 ; rdf:predicate :practiceKind ; rdf:object k:prediploma224_kind ; dct:source k:prediploma224_source .
+k:prediploma232 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 232–239 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma232_source .
+k:prediploma232_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 232–239 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma232_universitySupervisor a :Participation ; :inProcess k:prediploma232 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:prediploma232_source .
+k:prediploma232_hostSupervisor a :Participation ; :inProcess k:prediploma232 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma232_source .
+k:prediploma232_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma232 :practiceKind k:prediploma232_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma232 ; rdf:predicate :practiceKind ; rdf:object k:prediploma232_kind ; dct:source k:prediploma232_source .
+k:prediploma240 a :Practice ; rdfs:label "Производственная преддипломная практика в ИМ СО РАН · строки 240–247 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:prediploma240_source .
+k:prediploma240_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2018"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_bak_dipl_25-4_2018_192-2.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 240–247 текстовой версии (архивная текстовая копия)"@ru .
+k:prediploma240_universitySupervisor a :Participation ; :inProcess k:prediploma240 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:prediploma240_source .
+k:prediploma240_hostSupervisor a :Participation ; :inProcess k:prediploma240 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:prediploma240_source .
+k:prediploma240_kind a :PracticeKind ; rdfs:label "Производственная преддипломная практика"@ru .
+k:prediploma240 :practiceKind k:prediploma240_kind .
+[] a rdf:Statement ; rdf:subject k:prediploma240 ; rdf:predicate :practiceKind ; rdf:object k:prediploma240_kind ; dct:source k:prediploma240_source .
+k:production49 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 49–56 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production49_source .
+k:production49_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 49–56 текстовой версии (архивная текстовая копия)"@ru .
+k:production49_universitySupervisor a :Participation ; :inProcess k:production49 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:production49_source .
+k:production49_hostSupervisor a :Participation ; :inProcess k:production49 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production49_source .
+k:production49_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production49 :practiceKind k:production49_kind .
+[] a rdf:Statement ; rdf:subject k:production49 ; rdf:predicate :practiceKind ; rdf:object k:production49_kind ; dct:source k:production49_source .
+k:production70 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 70–77 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production70_source .
+k:production70_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 70–77 текстовой версии (архивная текстовая копия)"@ru .
+k:production70_universitySupervisor a :Participation ; :inProcess k:production70 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:production70_source .
+k:production70_hostSupervisor a :Participation ; :inProcess k:production70 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production70_source .
+k:production70_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production70 :practiceKind k:production70_kind .
+[] a rdf:Statement ; rdf:subject k:production70 ; rdf:predicate :practiceKind ; rdf:object k:production70_kind ; dct:source k:production70_source .
+k:production78 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 78–85 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production78_source .
+k:production78_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 78–85 текстовой версии (архивная текстовая копия)"@ru .
+k:production78_universitySupervisor a :Participation ; :inProcess k:production78 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:production78_source .
+k:production78_hostSupervisor a :Participation ; :inProcess k:production78 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production78_source .
+k:production78_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production78 :practiceKind k:production78_kind .
+[] a rdf:Statement ; rdf:subject k:production78 ; rdf:predicate :practiceKind ; rdf:object k:production78_kind ; dct:source k:production78_source .
+k:production86 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 86–93 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production86_source .
+k:production86_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 86–93 текстовой версии (архивная текстовая копия)"@ru .
+k:production86_universitySupervisor a :Participation ; :inProcess k:production86 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:production86_source .
+k:production86_hostSupervisor a :Participation ; :inProcess k:production86 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production86_source .
+k:production86_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production86 :practiceKind k:production86_kind .
+[] a rdf:Statement ; rdf:subject k:production86 ; rdf:predicate :practiceKind ; rdf:object k:production86_kind ; dct:source k:production86_source .
+k:production94 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 94–101 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production94_source .
+k:production94_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 94–101 текстовой версии (архивная текстовая копия)"@ru .
+k:production94_universitySupervisor a :Participation ; :inProcess k:production94 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:production94_source .
+k:production94_hostSupervisor a :Participation ; :inProcess k:production94 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production94_source .
+k:production94_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production94 :practiceKind k:production94_kind .
+[] a rdf:Statement ; rdf:subject k:production94 ; rdf:predicate :practiceKind ; rdf:object k:production94_kind ; dct:source k:production94_source .
+k:production102 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 102–109 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production102_source .
+k:production102_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 102–109 текстовой версии (архивная текстовая копия)"@ru .
+k:production102_universitySupervisor a :Participation ; :inProcess k:production102 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:production102_source .
+k:production102_hostSupervisor a :Participation ; :inProcess k:production102 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production102_source .
+k:production102_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production102 :practiceKind k:production102_kind .
+[] a rdf:Statement ; rdf:subject k:production102 ; rdf:predicate :practiceKind ; rdf:object k:production102_kind ; dct:source k:production102_source .
+k:production110 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 110–117 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production110_source .
+k:production110_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 110–117 текстовой версии (архивная текстовая копия)"@ru .
+k:production110_universitySupervisor a :Participation ; :inProcess k:production110 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:production110_source .
+k:production110_hostSupervisor a :Participation ; :inProcess k:production110 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production110_source .
+k:production110_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production110 :practiceKind k:production110_kind .
+[] a rdf:Statement ; rdf:subject k:production110 ; rdf:predicate :practiceKind ; rdf:object k:production110_kind ; dct:source k:production110_source .
+k:production118 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 118–125 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production118_source .
+k:production118_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 118–125 текстовой версии (архивная текстовая копия)"@ru .
+k:production118_universitySupervisor a :Participation ; :inProcess k:production118 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:production118_source .
+k:production118_hostSupervisor a :Participation ; :inProcess k:production118 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production118_source .
+k:production118_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production118 :practiceKind k:production118_kind .
+[] a rdf:Statement ; rdf:subject k:production118 ; rdf:predicate :practiceKind ; rdf:object k:production118_kind ; dct:source k:production118_source .
+k:production126 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 126–133 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production126_source .
+k:production126_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 126–133 текстовой версии (архивная текстовая копия)"@ru .
+k:production126_universitySupervisor a :Participation ; :inProcess k:production126 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:production126_source .
+k:production126_hostSupervisor a :Participation ; :inProcess k:production126 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production126_source .
+k:production126_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production126 :practiceKind k:production126_kind .
+[] a rdf:Statement ; rdf:subject k:production126 ; rdf:predicate :practiceKind ; rdf:object k:production126_kind ; dct:source k:production126_source .
+k:production134 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 134–141 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:production134_source .
+k:production134_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2019"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_2-2018-19bak.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 134–141 текстовой версии (архивная текстовая копия)"@ru .
+k:production134_universitySupervisor a :Participation ; :inProcess k:production134 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:production134_source .
+k:production134_hostSupervisor a :Participation ; :inProcess k:production134 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:production134_source .
+k:production134_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:production134 :practiceKind k:production134_kind .
+[] a rdf:Statement ; rdf:subject k:production134 ; rdf:predicate :practiceKind ; rdf:object k:production134_kind ; dct:source k:production134_source .
+k:master32 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН · строки 32–39 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master32_source .
+k:master32_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 32–39 текстовой версии (архивная текстовая копия)"@ru .
+k:master32_universitySupervisor a :Participation ; :inProcess k:master32 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:master32_source .
+k:master32_hostSupervisor a :Participation ; :inProcess k:master32 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master32_source .
+k:master32_kind a :PracticeKind ; rdfs:label "Учебная практика"@ru .
+k:master32 :practiceKind k:master32_kind .
+[] a rdf:Statement ; rdf:subject k:master32 ; rdf:predicate :practiceKind ; rdf:object k:master32_kind ; dct:source k:master32_source .
+k:master40 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН · строки 40–47 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master40_source .
+k:master40_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 40–47 текстовой версии (архивная текстовая копия)"@ru .
+k:master40_universitySupervisor a :Participation ; :inProcess k:master40 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:master40_source .
+k:master40_hostSupervisor a :Participation ; :inProcess k:master40 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master40_source .
+k:master40_kind a :PracticeKind ; rdfs:label "Учебная практика"@ru .
+k:master40 :practiceKind k:master40_kind .
+[] a rdf:Statement ; rdf:subject k:master40 ; rdf:predicate :practiceKind ; rdf:object k:master40_kind ; dct:source k:master40_source .
+k:master48 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН · строки 48–55 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master48_source .
+k:master48_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 48–55 текстовой версии (архивная текстовая копия)"@ru .
+k:master48_universitySupervisor a :Participation ; :inProcess k:master48 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:master48_source .
+k:master48_hostSupervisor a :Participation ; :inProcess k:master48 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master48_source .
+k:master48_kind a :PracticeKind ; rdfs:label "Учебная практика"@ru .
+k:master48 :practiceKind k:master48_kind .
+[] a rdf:Statement ; rdf:subject k:master48 ; rdf:predicate :practiceKind ; rdf:object k:master48_kind ; dct:source k:master48_source .
+k:master56 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН · строки 56–63 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master56_source .
+k:master56_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 56–63 текстовой версии (архивная текстовая копия)"@ru .
+k:master56_universitySupervisor a :Participation ; :inProcess k:master56 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:master56_source .
+k:master56_hostSupervisor a :Participation ; :inProcess k:master56 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master56_source .
+k:master56_kind a :PracticeKind ; rdfs:label "Учебная практика"@ru .
+k:master56 :practiceKind k:master56_kind .
+[] a rdf:Statement ; rdf:subject k:master56 ; rdf:predicate :practiceKind ; rdf:object k:master56_kind ; dct:source k:master56_source .
+k:master64 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН · строки 64–71 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master64_source .
+k:master64_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 64–71 текстовой версии (архивная текстовая копия)"@ru .
+k:master64_universitySupervisor a :Participation ; :inProcess k:master64 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:vlasovVN ; dct:source k:master64_source .
+k:master64_hostSupervisor a :Participation ; :inProcess k:master64 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master64_source .
+k:master64_kind a :PracticeKind ; rdfs:label "Учебная практика"@ru .
+k:master64 :practiceKind k:master64_kind .
+[] a rdf:Statement ; rdf:subject k:master64 ; rdf:predicate :practiceKind ; rdf:object k:master64_kind ; dct:source k:master64_source .
+k:master82 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН · строки 82–89 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master82_source .
+k:master82_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 82–89 текстовой версии (архивная текстовая копия)"@ru .
+k:master82_universitySupervisor a :Participation ; :inProcess k:master82 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:master82_source .
+k:master82_hostSupervisor a :Participation ; :inProcess k:master82 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master82_source .
+k:master82_kind a :PracticeKind ; rdfs:label "Учебная практика"@ru .
+k:master82 :practiceKind k:master82_kind .
+[] a rdf:Statement ; rdf:subject k:master82 ; rdf:predicate :practiceKind ; rdf:object k:master82_kind ; dct:source k:master82_source .
+k:master90 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН · строки 90–97 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master90_source .
+k:master90_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 90–97 текстовой версии (архивная текстовая копия)"@ru .
+k:master90_universitySupervisor a :Participation ; :inProcess k:master90 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:master90_source .
+k:master90_hostSupervisor a :Participation ; :inProcess k:master90 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master90_source .
+k:master90_kind a :PracticeKind ; rdfs:label "Учебная практика"@ru .
+k:master90 :practiceKind k:master90_kind .
+[] a rdf:Statement ; rdf:subject k:master90 ; rdf:predicate :practiceKind ; rdf:object k:master90_kind ; dct:source k:master90_source .
+k:master98 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН · строки 98–105 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master98_source .
+k:master98_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 98–105 текстовой версии (архивная текстовая копия)"@ru .
+k:master98_universitySupervisor a :Participation ; :inProcess k:master98 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:master98_source .
+k:master98_hostSupervisor a :Participation ; :inProcess k:master98 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master98_source .
+k:master98_kind a :PracticeKind ; rdfs:label "Учебная практика"@ru .
+k:master98 :practiceKind k:master98_kind .
+[] a rdf:Statement ; rdf:subject k:master98 ; rdf:predicate :practiceKind ; rdf:object k:master98_kind ; dct:source k:master98_source .
+k:master106 a :Practice ; rdfs:label "Учебная практика в ИМ СО РАН · строки 106–113 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master106_source .
+k:master106_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 106–113 текстовой версии (архивная текстовая копия)"@ru .
+k:master106_universitySupervisor a :Participation ; :inProcess k:master106 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:master106_source .
+k:master106_hostSupervisor a :Participation ; :inProcess k:master106 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master106_source .
+k:master106_kind a :PracticeKind ; rdfs:label "Учебная практика"@ru .
+k:master106 :practiceKind k:master106_kind .
+[] a rdf:Statement ; rdf:subject k:master106 ; rdf:predicate :practiceKind ; rdf:object k:master106_kind ; dct:source k:master106_source .
+k:master114 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 114–121 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master114_source .
+k:master114_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 114–121 текстовой версии (архивная текстовая копия)"@ru .
+k:master114_universitySupervisor a :Participation ; :inProcess k:master114 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:master114_source .
+k:master114_hostSupervisor a :Participation ; :inProcess k:master114 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master114_source .
+k:master114_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:master114 :practiceKind k:master114_kind .
+[] a rdf:Statement ; rdf:subject k:master114 ; rdf:predicate :practiceKind ; rdf:object k:master114_kind ; dct:source k:master114_source .
+k:master122 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 122–129 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master122_source .
+k:master122_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 122–129 текстовой версии (архивная текстовая копия)"@ru .
+k:master122_universitySupervisor a :Participation ; :inProcess k:master122 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:master122_source .
+k:master122_hostSupervisor a :Participation ; :inProcess k:master122 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master122_source .
+k:master122_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:master122 :practiceKind k:master122_kind .
+[] a rdf:Statement ; rdf:subject k:master122 ; rdf:predicate :practiceKind ; rdf:object k:master122_kind ; dct:source k:master122_source .
+k:master130 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 130–137 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master130_source .
+k:master130_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 130–137 текстовой версии (архивная текстовая копия)"@ru .
+k:master130_universitySupervisor a :Participation ; :inProcess k:master130 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:master130_source .
+k:master130_hostSupervisor a :Participation ; :inProcess k:master130 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master130_source .
+k:master130_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:master130 :practiceKind k:master130_kind .
+[] a rdf:Statement ; rdf:subject k:master130 ; rdf:predicate :practiceKind ; rdf:object k:master130_kind ; dct:source k:master130_source .
+k:master138 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 138–145 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master138_source .
+k:master138_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 138–145 текстовой версии (архивная текстовая копия)"@ru .
+k:master138_universitySupervisor a :Participation ; :inProcess k:master138 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:yakhyaeva ; dct:source k:master138_source .
+k:master138_hostSupervisor a :Participation ; :inProcess k:master138 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master138_source .
+k:master138_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:master138 :practiceKind k:master138_kind .
+[] a rdf:Statement ; rdf:subject k:master138 ; rdf:predicate :practiceKind ; rdf:object k:master138_kind ; dct:source k:master138_source .
+k:master146 a :Practice ; rdfs:label "Производственная практика в ИМ СО РАН · строки 146–153 текстовой версии"@ru ; :inDepartment k:koi ; dct:source k:master146_source .
+k:master146_source a :Document ; rdfs:label "Приказ ФИТ о практике"@ru ; dct:date "2017"^^xsd:gYear ; dct:identifier <https://fit-old.nsu.ru/data_/docs/prikazy/practika/Pract_mag_zim_2017_2018izm.pdf> ; dct:description "Раздел об ИМ СО РАН, строки 146–153 текстовой версии (архивная текстовая копия)"@ru .
+k:master146_universitySupervisor a :Participation ; :inProcess k:master146 ; :inRole k:universitySupervisor ; :onBehalfOf k:nsu ; :participant k:palchunov ; dct:source k:master146_source .
+k:master146_hostSupervisor a :Participation ; :inProcess k:master146 ; :inRole k:hostSupervisor ; :onBehalfOf k:sobolev ; :participant k:palchunov ; dct:source k:master146_source .
+k:master146_kind a :PracticeKind ; rdfs:label "Производственная практика"@ru .
+k:master146 :practiceKind k:master146_kind .
+[] a rdf:Statement ; rdf:subject k:master146 ; rdf:predicate :practiceKind ; rdf:object k:master146_kind ; dct:source k:master146_source .
+k:zet2005 a :Thesis ; rdfs:label "Новые версии алгоритма ZET для заполнения пробелов в эмпирических таблицах"@ru ; :inDepartment k:koi ; dct:source k:zet2005_source .
+k:zet2005_source a :Document ; rdfs:label "Опубликованный текст дипломной работы КОИ"@ru ; dct:date "2005"^^xsd:gYear ; dct:identifier <https://zetbraid.narod.ru/> ; dct:description "Титульный лист, 2005 год"@ru .
+k:zet2005_thesisSupervisor a :Participation ; :inProcess k:zet2005 ; :inRole k:thesisSupervisor ; :participant k:zagoruiko ; dct:source k:zet2005_source .
+k:zet2005_document a :Document ; rdfs:label "Текст дипломной работы, 2005"@ru .
+k:zet2005 :hasDocument k:zet2005_document .
+[] a rdf:Statement ; rdf:subject k:zet2005 ; rdf:predicate :hasDocument ; rdf:object k:zet2005_document ; dct:source k:zet2005_source .

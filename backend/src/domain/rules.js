@@ -20,6 +20,20 @@ export function evaluate(mod, graph) {
         status = 'unknown'
         reason = 'Нет сведений: ' + f.label.toLowerCase() + '.'
       }
+    } else if (rule.op === 'ranking') {
+      const list = (key) => labels.get(facts.get(mod.fields[key].predicate))
+        ?.split(';').map((name) => name.trim().toLocaleLowerCase('ru'))
+      const offered = list(rule.right)
+      const ranked = list(rule.left)
+      if (!offered || !ranked || offered.includes('') || new Set(offered).size !== offered.length) {
+        status = 'unknown'
+        reason = 'Нужны однозначный состав блока и список приоритетов.'
+      } else {
+        const choices = new Set(ranked)
+        const complete = ranked.length === offered.length && offered.every((item) => choices.has(item))
+        status = complete ? 'pass' : 'fail'
+        reason = complete ? 'Каждая дисциплина блока указана один раз.' : 'Список содержит пропуск, повтор или постороннюю дисциплину.'
+      }
     } else if (rule.op === 'lte') {
       const [a, b] = [rule.left, rule.right].map((k) => mod.fields[k]),
         x = facts.get(a.predicate),

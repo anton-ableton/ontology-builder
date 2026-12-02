@@ -1,21 +1,32 @@
+import { importedProcesses } from './imported.js'
+
 // Identifiers are shared by the API, navigation and RDF export.
 export const people = {
+  kogabaev: 'Н. Т. Когабаев',
+  naydanov: 'Ч. А. Найданов',
   palchunov: 'Д. Е. Пальчунов',
   yakhyaeva: 'Г. Э. Яхъяева',
-  rylov: 'В. Ю. Рылов'
+  rylov: 'В. Ю. Рылов',
+  savostyanov: 'А. Н. Савостьянов',
+  tregubov: 'А. С. Трегубов',
+  vlasovVN: 'В. Н. Власов',
+  zagoruiko: 'Н. Г. Загоруйко'
 }
 export const organizations = {
   nsu: 'Новосибирский государственный университет',
   koi: 'Кафедра общей информатики ФИТ НГУ',
+  dmim: 'Кафедра дискретной математики и информатики ММФ НГУ',
   sobolev: 'Институт математики им. С. Л. Соболева СО РАН'
 }
 export const roles = {
   author: 'Автор программы',
   lecturer: 'Лектор курса',
+  examiner: 'Проводит аттестацию',
   teacher: 'Преподаватель группы',
   universitySupervisor: 'Руководитель от НГУ',
   hostSupervisor: 'Руководитель от организации',
   thesisSupervisor: 'Руководитель ВКР',
+  thesisCoSupervisor: 'Соруководитель ВКР',
   chair: 'Заведующий кафедрой на титуле'
 }
 const archive = 'https://fit-old.nsu.ru/data_/docs/'
@@ -54,6 +65,39 @@ export const processes = [
     },
     participants: { author: 'rylov' },
     positions: { author: 'koi', teacher: 'koi' }
+  },
+  {
+    id: 'itTrends',
+    module: 'course',
+    type: 'Discipline',
+    period: '2015',
+    title: 'Современные тенденции развития информационных технологий',
+    source: {
+      label: 'Рабочая программа дисциплины',
+      location: 'с. 1–2, разработчик программы',
+      url: archive + 'mag/OOP/4_RPD/TRPS/_TRPS_OD3_rpd.pdf'
+    },
+    facts: {
+      discipline: 'Современные тенденции развития информационных технологий',
+      assessment: 'Устный экзамен'
+    },
+    participants: { author: 'savostyanov' },
+    positions: { author: 'koi', teacher: 'koi' }
+  },
+  {
+    id: 'cloudService',
+    module: 'course',
+    type: 'Discipline',
+    period: null,
+    title: 'Создание ИТ-сервиса в облачной инфраструктуре',
+    source: {
+      label: 'Каталог факультативов НГУ',
+      location: 'описание курса, раздел об аттестации',
+      url: 'https://education.nsu.ru/additional-courses/it/'
+    },
+    facts: { discipline: 'Создание ИТ-сервиса в облачной инфраструктуре' },
+    participants: { examiner: 'tregubov' },
+    positions: { examiner: 'koi', teacher: 'koi' }
   },
   {
     id: 'practice2018',
@@ -102,5 +146,23 @@ export const processes = [
     facts: { discipline: 'Логические основы программирования' },
     participants: { lecturer: 'yakhyaeva' },
     positions: { lecturer: 'koi', teacher: 'koi' }
-  }
+  },
+  {
+    id: 'thesisNazarov2025',
+    module: 'thesis',
+    type: 'Thesis',
+    period: '2025',
+    author: 'Назаров Антон Константинович',
+    title: 'Проектирование и разработка клиентской части для программной системы автоматизации бизнес-процессов кафедры',
+    source: {
+      label: 'Бакалаврская ВКР А. К. Назарова и задание',
+      location: 'с. 1 — роли, с. 2 — срок сдачи',
+      url: '/api/department/documents/nazarov-2025',
+      identifier: 'urn:sha256:4ea5c32e57d7dd12a082677fe32170e92f8ac76905d3552ff3bbdab72aaa8730'
+    },
+    facts: { document: 'Text_NazarovAK.pdf', due: '2025-05-20' },
+    participants: { thesisSupervisor: 'kogabaev', thesisCoSupervisor: 'naydanov', chair: 'palchunov' },
+    positions: { thesisSupervisor: 'dmim', thesisCoSupervisor: 'koi', chair: 'koi' }
+  },
+  ...importedProcesses
 ]

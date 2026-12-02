@@ -1,0 +1,15 @@
+export const style = [
+  { selector:'node',style:{ 'label':'data(label)','color':'#153942','font-family':'Arial','font-size':17,'text-wrap':'wrap','text-max-width':243,'text-valign':'center','text-halign':'center','shape':'roundrectangle','width':255,'height':84,'background-color':'#d7ebe6','border-width':1.6,'border-color':'#76a99e' } },
+  { selector:'node[kind="person"]',style:{ 'background-color':'#15594e','color':'white','border-color':'#15594e','width':200,'height':69,'font-weight':'bold' } },
+  { selector:'node[kind="doc"]',style:{ 'background-color':'#f1f3f5','border-color':'#aab9bf','width':214,'height':63,'text-max-width':205,'font-size':16 } },
+  { selector:'node[kind="group"]',style:{ 'background-color':'#fff0cf','border-color':'#c2a15e','width':197,'height':60 } },
+  { selector:'edge',style:{ 'curve-style':'bezier','target-arrow-shape':'triangle','line-color':'#83a3a6','target-arrow-color':'#83a3a6','width':2,'label':'data(label)','font-size':14,'color':'#345254','text-background-color':'white','text-background-opacity':1,'text-background-padding':3,'text-wrap':'wrap','text-max-width':140 } },
+  { selector:'node.overview',style:{ 'width':21,'height':21,'shape':'ellipse','font-size':10,'min-zoomed-font-size':10,'text-valign':'bottom','text-margin-y':3 } },
+  { selector:'node.overview[kind="doc"]',style:{ 'width':10,'height':10,'background-color':'#b6c7d0' } },
+  { selector:'node.overview[kind="group"]',style:{ 'width':13,'height':13,'background-color':'#e3ad52' } },
+  { selector:'node.overview[kind="person"]',style:{ 'width':44,'height':44,'background-color':'#114d40','color':'#153942','font-size':22,'min-zoomed-font-size':0,'text-background-color':'white','text-background-opacity':0.85 } },
+  { selector:'edge.overview',style:{ 'width':1.2,'font-size':10,'min-zoomed-font-size':9,'arrow-scale':0.45 } },
+  { selector:'node.overview, edge.overview',style:{ 'label':'' } },
+  { selector:'.muted',style:{ 'opacity':0.17 } },
+  { selector:'node.focus',style:{ 'border-color':'#d07720','border-width':5 } },
+  { selector:':selected',style:{ 'border-color':'#da862b','border-width':4 } }]

@@ -45,7 +45,7 @@ async function accessToken(key, request) {
     throw e
   }
 }
-export async function gigaCompletion(config, messages, schema, request) {
+export async function gigaCompletion(config, messages, schema, request, maxTokens = 1200) {
   const token = await accessToken(config.key, request)
   const response = await request(config.endpoint, {
     method: 'POST',
@@ -59,7 +59,7 @@ export async function gigaCompletion(config, messages, schema, request) {
     body: JSON.stringify({
       model: config.model,
       messages,
-      max_tokens: 1200,
+      max_tokens: maxTokens,
       temperature: 0.01,
       response_format: { type: 'json_schema', schema, strict: true }
     })

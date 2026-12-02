@@ -119,3 +119,30 @@ test('Reject unknown actors, roles, objects and invalid dates', () => {
   ])
     assert.throws(() => departmentView(bad), InputError)
 })
+
+test('Every imported timetable entry has two sources, a known teacher and an identified group', () => {
+  const view = departmentView()
+  for (const entry of view.processes.filter(p => p.type === 'CourseOffering')) {
+    assert.ok(entry.links.some(link => Object.hasOwn(view.people, link.person)))
+    assert.ok(entry.source.url.startsWith('https://table.nsu.ru/teacher/'))
+    assert.equal(decodeURI(entry.source.corroboration.url), 'https://table.nsu.ru/group/' + entry.facts.group)
+    assert.equal(entry.checks.find(c => c.id === 'Д1').status, 'pass')
+  }
+  const related = view.processes.filter(p => p.links.some(l => l.person === 'tregubov'))
+  assert.ok(related.some(p => p.facts.group === '25211' && p.facts.lesson === 'лабораторное занятие'))
+  assert.equal(related.find(p => p.id === 'cloudService').checks[0].status, 'unknown')
+})
+
+test('The 2025 thesis distinguishes supervision, co-supervision and the chair on the cover', () => {
+  const p = processOf(departmentView(), 'thesisNazarov2025')
+  assert.equal(p.author, 'Назаров Антон Константинович')
+  assert.deepEqual(p.links.map(l => [l.role, l.person, l.organization]), [
+    ['thesisSupervisor', 'kogabaev', 'dmim'],
+    ['thesisCoSupervisor', 'naydanov', 'koi'],
+    ['chair', 'palchunov', 'koi']
+  ])
+  assert.equal(p.facts.due, '2025-05-20')
+  assert.deepEqual(p.checks.map(c => c.status), ['pass', 'unknown', 'pass'])
+  const ttl = departmentTurtle(departmentView())
+  assert.ok(ttl.includes('dct:identifier <' + p.source.identifier + '>'))
+})

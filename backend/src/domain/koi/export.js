@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { schema } from '../turtle.js'
 import { moduleOf } from '../profile.js'
 
@@ -15,17 +16,23 @@ function processStatements(process) {
       'a :' + process.type,
       label(process.title),
       ':inDepartment k:koi',
+      ...(process.author ? ['dct:creator ' + quote(process.author) + '@ru'] : []),
       'dct:source ' + source
     ),
     statement(
       source,
       'a :Document',
       label(process.source.label),
-      'dct:date ' + quote(process.period) + '^^xsd:gYear',
-      'dct:identifier <' + process.source.url + '>',
+      ...(process.period ? ['dct:date ' + quote(process.period) + '^^xsd:gYear'] : []),
+      'dct:identifier <' + (process.source.identifier ?? process.source.url) + '>',
       'dct:description ' + quote(process.source.location) + '@ru'
     )
   ]
+  const other = process.source.corroboration
+  if (other) {
+    rows.push(statement(subject, 'dct:source <' + other.url + '>'))
+    rows.push(statement('<' + other.url + '>', 'a :Document', label(other.label)))
+  }
   for (const link of process.links) {
     if (!link.person) continue
     const assignee =
@@ -38,9 +45,10 @@ function processStatements(process) {
         'a :Participation',
         ':inProcess ' + subject,
         ':inRole k:' + link.role,
-        ':onBehalfOf k:' + link.organization,
+        ...(link.organization ? [':onBehalfOf k:' + link.organization] : []),
         assignee,
-        'dct:source ' + (link.edited ? 'k:scenario' : source)
+        'dct:source ' + (link.edited ? 'k:scenario' : source),
+        ...(other && !link.edited ? ['dct:source <' + other.url + '>'] : [])
       )
     )
   }
@@ -55,7 +63,13 @@ function processStatements(process) {
     if (!negative) {
       if (field.type === 'date') object = quote(value) + '^^xsd:date'
       else {
-        object = subject + '_' + key
+        // Offerings in the same snapshot share group and discipline nodes.
+        if (process.type === 'CourseOffering' && ['group', 'discipline'].includes(key)) {
+          const code = createHash('sha256').update(value).digest('hex').slice(0, 24)
+          object = 'k:' + key + '_' + process.period + '_' + code
+        } else {
+          object = subject + '_' + key
+        }
         rows.push(statement(object, 'a :' + field.class, label(value)))
       }
     }
@@ -104,7 +118,7 @@ export function departmentTurtle(view) {
     rows.push(
       statement(
         'k:' + id,
-        id === 'koi' ? 'a :Department' : 'a :Organization',
+        ['koi', 'dmim'].includes(id) ? 'a :Department' : 'a :Organization',
         label(name)
       )
     )

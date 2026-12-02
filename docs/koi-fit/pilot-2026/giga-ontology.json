@@ -1,0 +1,125 @@
+[
+  {
+    "stage": "chunk",
+    "file": "oop2018.pdf",
+    "current": 1,
+    "total": 1
+  },
+  {
+    "stage": "chunk",
+    "file": "research.pdf",
+    "current": 1,
+    "total": 1
+  },
+  {
+    "stage": "result",
+    "ontology": {
+      "classes": [
+        {
+          "name": "AcademicProcess",
+          "description": "Учебный процесс",
+          "parent": null
+        },
+        {
+          "name": "CourseOffering",
+          "description": "Проведение дисциплины",
+          "parent": null
+        },
+        {
+          "name": "TeachingAssignment",
+          "description": "Учебное поручение",
+          "parent": null
+        },
+        {
+          "name": "Teacher",
+          "description": "Преподаватель",
+          "parent": null
+        },
+        {
+          "name": "Student",
+          "description": "Студент",
+          "parent": null
+        },
+        {
+          "name": "Group",
+          "description": "Учебная группа",
+          "parent": null
+        },
+        {
+          "name": "Semester",
+          "description": "Семестр",
+          "parent": null
+        },
+        {
+          "name": "Discipline",
+          "description": "Дисциплина",
+          "parent": null
+        },
+        {
+          "name": "Document",
+          "description": "Документ",
+          "parent": null
+        },
+        {
+          "name": "Practice",
+          "description": "Практика",
+          "parent": null
+        },
+        {
+          "name": "PracticeKind",
+          "description": "Вид практики",
+          "parent": null
+        },
+        {
+          "name": "PracticeType",
+          "description": "Тип практики",
+          "parent": null
+        }
+      ],
+      "objectProperties": [
+        {
+          "name": "taughtBy",
+          "domain": "CourseOffering",
+          "range": "Teacher",
+          "description": "Связывает проведение дисциплины с преподавателем"
+        },
+        {
+          "name": "inSemester",
+          "domain": "CourseOffering",
+          "range": "Semester",
+          "description": "Указывает семестр проведения дисциплины"
+        },
+        {
+          "name": "forGroup",
+          "domain": "CourseOffering",
+          "range": "Group",
+          "description": "Указывает учебную группу, для которой проводится дисциплина"
+        },
+        {
+          "name": "hasDiscipline",
+          "domain": "CourseOffering",
+          "range": "Discipline",
+          "description": "Связывает проведение с дисциплиной"
+        },
+        {
+          "name": "programAuthor",
+          "domain": "Document",
+          "range": "Teacher",
+          "description": "Автор программы/документа"
+        },
+        {
+          "name": "practiceKind",
+          "domain": "Practice",
+          "range": "PracticeKind",
+          "description": "Связывает практику с её видом"
+        },
+        {
+          "name": "practiceType",
+          "domain": "Practice",
+          "range": "PracticeType",
+          "description": "Связывает практику с её типом"
+        }
+      ]
+    }
+  }
+]

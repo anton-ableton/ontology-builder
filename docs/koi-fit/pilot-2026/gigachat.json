@@ -1,0 +1,144 @@
+[
+  {
+    "id": "oop2018",
+    "ms": 1611,
+    "status": 200,
+    "items": [
+      {
+        "key": "discipline",
+        "value": "Б.14 Объектно-ориентированное программирование 2",
+        "quote": "Б.14 Объектно-ориентированное программирование 2"
+      },
+      {
+        "key": "semester",
+        "value": "4",
+        "quote": "Год обучения: 2, семестр: 4"
+      }
+    ],
+    "warnings": [
+      "Не прошли проверку источника или типа поля: 1."
+    ],
+    "provider": "gigachat",
+    "model": "GigaChat-3-Ultra:32.9.16.9",
+    "correct": 1,
+    "expected": 3
+  },
+  {
+    "id": "research",
+    "ms": 1221,
+    "status": 200,
+    "items": [
+      {
+        "key": "kind",
+        "value": "производственная",
+        "quote": "Вид практики: производственная."
+      },
+      {
+        "key": "practiceType",
+        "value": "научно-исследовательская работа",
+        "quote": "Тип практики: научно-исследовательская работа."
+      }
+    ],
+    "warnings": [],
+    "provider": "gigachat",
+    "model": "GigaChat-3-Ultra:32.9.16.9",
+    "correct": 2,
+    "expected": 2
+  },
+  {
+    "id": "examiner",
+    "ms": 1146,
+    "status": 200,
+    "items": [
+      {
+        "key": "discipline",
+        "value": "Создание ИТ-сервиса в облачной инфраструктуре",
+        "quote": "Создание ИТ-сервиса в облачной инфраструктуре"
+      }
+    ],
+    "warnings": [
+      "Не прошли проверку источника или типа поля: 1."
+    ],
+    "provider": "gigachat",
+    "model": "GigaChat-3-Ultra:32.9.16.9",
+    "correct": 1,
+    "expected": 2
+  },
+  {
+    "id": "choice2025",
+    "ms": 795,
+    "status": 200,
+    "items": [
+      {
+        "key": "due",
+        "value": "2025-09-28",
+        "quote": "Студенты 1-го курса магистратуры (профили ИИиDS и ТРПС) не позднее 28 сентября 2025 г. должны заполнить индивидуальный учебный план"
+      }
+    ],
+    "warnings": [],
+    "provider": "gigachat",
+    "model": "GigaChat-3-Ultra:32.9.16.9",
+    "correct": 1,
+    "expected": 1
+  },
+  {
+    "id": "choice2026",
+    "ms": 833,
+    "status": 200,
+    "items": [
+      {
+        "key": "due",
+        "value": "2026-10-04",
+        "quote": "Студенты 1-го курса магистратуры (профили ИИиDS и ТРПС) не позднее 04 октября 2026 г. должны заполнить индивидуальный учебный план"
+      }
+    ],
+    "warnings": [],
+    "provider": "gigachat",
+    "model": "GigaChat-3-Ultra:32.9.16.9",
+    "correct": 1,
+    "expected": 1
+  },
+  {
+    "id": "thesis2022",
+    "ms": 801,
+    "status": 200,
+    "items": [],
+    "warnings": [
+      "Не прошли проверку источника или типа поля: 1."
+    ],
+    "provider": "gigachat",
+    "model": "GigaChat-3-Ultra:32.9.16.9",
+    "correct": 0,
+    "expected": 1
+  },
+  {
+    "id": "noassignment",
+    "ms": 1144,
+    "status": 200,
+    "items": [],
+    "warnings": [
+      "Не прошли проверку источника или типа поля: 2."
+    ],
+    "provider": "gigachat",
+    "model": "GigaChat-3-Ultra:32.9.16.9",
+    "correct": 0,
+    "expected": 0
+  },
+  {
+    "id": "assessmentDuty",
+    "ms": 674,
+    "status": 200,
+    "items": [
+      {
+        "key": "teacher",
+        "value": "Трегубов Артем Сергеевич",
+        "quote": "Аттестация — Трегубов Артем Сергеевич, старший преподаватель кафедры общей информатики факультета информационных технологий НГУ."
+      }
+    ],
+    "warnings": [],
+    "provider": "gigachat",
+    "model": "GigaChat-3-Ultra:32.9.16.9",
+    "correct": 1,
+    "expected": 2
+  }
+]

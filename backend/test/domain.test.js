@@ -48,7 +48,8 @@ test('Every module validates its own example', () => {
     practice: ['fail', 'fail', 'unknown'],
     course: ['pass'],
     thesis: ['pass', 'pass', 'unknown'],
-    assignment: ['pass', 'fail']
+    assignment: ['pass', 'fail'],
+    electives: ['unknown', 'unknown']
   }
   for (const c of cases)
     assert.deepEqual(
@@ -177,4 +178,35 @@ test('Quoted day in a Russian deadline retains its original citation', async () 
     items: [{ sentence: 1, key: 'due', value: '«20» мая 2022 г.' }]
   }))
   assert.deepEqual(result.items, [{ key: 'due', value: '2022-05-20', quote }])
+})
+
+test('Deadline in an announcement is not evidence that an individual plan was submitted', async () => {
+  const r = await propose(moduleOf('electives'), 'План необходимо подать не позднее 04 октября 2026 г.', async () => ({
+    items: [{ key: 'submitted', value: '04 октября 2026 г.', sentence: 1 }]
+  }))
+  assert.deepEqual(r.items, [])
+})
+
+test('Ontology extraction recovers from a truncated answer and preserves both halves', async () => {
+  const { extractOntology } = await import('../src/pipeline/llmExtract.js')
+  const { OutputLimitError } = await import('../src/llm/client.js')
+  const source = 'Alpha ' + 'слово '.repeat(160) + ' Omega'
+  const calls = []
+  const generate = async (messages, schema, options) => {
+    const chunk = JSON.parse(messages.at(-1).content).document
+    calls.push(chunk)
+    assert.equal(options.maxTokens, 3000)
+    if (chunk === source) throw new OutputLimitError()
+    const name = chunk.includes('Alpha') ? 'Alpha' : 'Omega'
+    return { classes: [{ name }, { name: 'Common' }], objectProperties: [] }
+  }
+  const result = await extractOntology(source, generate)
+  assert.equal(calls.length, 3)
+  assert.deepEqual(result.classes.map(c => c.name), ['Alpha', 'Common', 'Omega'])
+  let attempts = 0
+  await assert.rejects(extractOntology('короткий фрагмент', async () => {
+    attempts++
+    throw new OutputLimitError()
+  }), /короткого фрагмента/)
+  assert.equal(attempts, 1)
 })

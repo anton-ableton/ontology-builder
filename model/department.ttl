@@ -22,10 +22,15 @@
 :Document a owl:Class ; rdfs:label "Документ"@ru .
 :Stage a owl:Class ; rdfs:label "Этап работы"@ru .
 :Resource a owl:Class ; rdfs:label "Ресурс"@ru .
+:ElectiveSelection a owl:Class ; rdfs:label "Выбор дисциплин"@ru .
+:DisciplineList a owl:Class ; rdfs:label "Перечень дисциплин"@ru .
+:PracticeKind a owl:Class ; rdfs:label "Вид практики"@ru .
+:PracticeType a owl:Class ; rdfs:label "Тип практики"@ru .
 :Practice rdfs:subClassOf :AcademicProcess .
 :Thesis rdfs:subClassOf :AcademicProcess .
 :CourseOffering rdfs:subClassOf :AcademicProcess .
 :TeachingAssignment rdfs:subClassOf :AcademicProcess .
+:ElectiveSelection rdfs:subClassOf :AcademicProcess .
 :hasStudent a owl:ObjectProperty ; rdfs:range :Student .
 :hasSupervisor a owl:ObjectProperty ; rdfs:range :Teacher .
 :supervisorExplicitlyAbsent a owl:DatatypeProperty ; rdfs:range xsd:boolean .
@@ -33,6 +38,8 @@
 :reportDueOn a owl:DatatypeProperty ; rdfs:range xsd:date .
 :reportSubmittedOn a owl:DatatypeProperty ; rdfs:range xsd:date .
 :defendedOn a owl:DatatypeProperty ; rdfs:range xsd:date .
+:practiceKind a owl:ObjectProperty ; rdfs:range :PracticeKind .
+:practiceType a owl:ObjectProperty ; rdfs:range :PracticeType .
 :hasStage a owl:ObjectProperty ; rdfs:range :Stage .
 :hasDocument a owl:ObjectProperty ; rdfs:range :Document .
 :thesisTextExplicitlyMissing a owl:DatatypeProperty ; rdfs:range xsd:boolean .
@@ -47,8 +54,15 @@
 :hasTask a owl:ObjectProperty ; rdfs:range :Task .
 :hasOutcome a owl:ObjectProperty ; rdfs:range :Outcome .
 :hasAssessment a owl:ObjectProperty ; rdfs:range :Assessment .
+:programAuthor a owl:ObjectProperty ; rdfs:range :Teacher .
+:assessedBy a owl:ObjectProperty ; rdfs:range :Teacher .
 :assignedTo a owl:ObjectProperty ; rdfs:range :Teacher .
 :assigneeExplicitlyAbsent a owl:DatatypeProperty ; rdfs:range xsd:boolean .
 :usesResource a owl:ObjectProperty ; rdfs:range :Resource .
 :startsOn a owl:DatatypeProperty ; rdfs:range xsd:date .
 :endsOn a owl:DatatypeProperty ; rdfs:range xsd:date .
+:assignedTask a owl:ObjectProperty ; rdfs:range :Task .
+:selectionDueOn a owl:DatatypeProperty ; rdfs:range xsd:date .
+:selectionSubmittedOn a owl:DatatypeProperty ; rdfs:range xsd:date .
+:offeredOptions a owl:ObjectProperty ; rdfs:range :DisciplineList .
+:rankedOptions a owl:ObjectProperty ; rdfs:range :DisciplineList .

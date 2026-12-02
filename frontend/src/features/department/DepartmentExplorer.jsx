@@ -1,13 +1,22 @@
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { useDepartment } from './useDepartment'
 import TeacherMap from './TeacherMap'
 import ProcessDetails from './ProcessDetails'
 import './department-map.css'
+import './graph/graph.css'
+
+const GraphView = lazy(() => import('./graph/GraphView'))
+const modes = [
+  ['cards', 'Карточки и связи'],
+  ['all', 'Общая карта КОИ'],
+  ['person', 'Граф преподавателя']
+]
 
 export default function DepartmentExplorer({ modules }) {
   const { view, original, edited, error, busy, apply, reset, download } =
     useDepartment()
   const details = useRef(null)
+  const [mode, setMode] = useState('cards')
   const [teacher, setTeacher] = useState('palchunov')
   const [selected, setSelected] = useState('practice2018')
   if (!view)
@@ -39,11 +48,14 @@ export default function DepartmentExplorer({ modules }) {
         <div>
           <h2>Связи преподавателей</h2>
           <p>
-            Открытые документы КОИ и ФИТ за 2012–2025 годы. Выберите
+            Документы КОИ, ФИТ и НГУ. Выберите
             преподавателя и проследите его роль до источника.
           </p>
         </div>
-        <button onClick={download}>Скачать общий граф</button>
+        <div>
+          <button onClick={download}>Скачать общий граф</button>
+          <p><a href="/api/department/sources.zip" download>Архив источников · ноябрь 2026</a></p>
+        </div>
       </div>
       {edited && (
         <aside className="scenario-note">
@@ -54,7 +66,20 @@ export default function DepartmentExplorer({ modules }) {
         </aside>
       )}
       {error && <p role="alert">{error}</p>}
-      <div className="map-layout">
+      <nav className="graph-modes" aria-label="Вид модели КОИ">
+        {modes.map(([id, label]) => <button key={id} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>)}
+      </nav>
+      {mode !== 'cards' ? (
+        <Suspense fallback={<p role="status">Загрузка графа…</p>}>
+          <GraphView
+            key={mode === 'person' ? teacher : mode}
+            model={view}
+            person={mode === 'person' ? teacher : null}
+            onTeacher={id => { chooseTeacher(id); setMode('person') }}
+            onProcess={id => { chooseProcess(id); setMode('cards') }}
+          />
+        </Suspense>
+      ) : <div className="map-layout">
         <TeacherMap
           model={view}
           teacher={teacher}
@@ -77,7 +102,7 @@ export default function DepartmentExplorer({ modules }) {
               {!selected && <option value="">Выберите объект</option>}
               {view.processes.map((p) => (
                 <option value={p.id} key={p.id}>
-                  {p.period} · {p.title}
+                  {p.period || 'Без даты'} · {p.title}
                 </option>
               ))}
             </select>
@@ -95,7 +120,7 @@ export default function DepartmentExplorer({ modules }) {
             />
           )}
         </div>
-      </div>
+      </div>}
     </>
   )
 }

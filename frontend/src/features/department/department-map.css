@@ -158,3 +158,5 @@
     margin-bottom: 0;
   }
 }
+
+.map-branch { max-height: 28rem; overflow-y: auto; }

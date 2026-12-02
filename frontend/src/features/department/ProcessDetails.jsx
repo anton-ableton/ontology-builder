@@ -19,12 +19,18 @@ export default function ProcessDetails({
   return (
     <article className="panel process-detail" aria-label="Сведения о процессе">
       <small>
-        {process.period} · {process.source.label}
+        {process.period || 'Без даты'} · {process.source.label}
       </small>
       <h2>{process.title}</h2>
+      {process.author && <p>Автор ВКР · {process.author}</p>}
       <a href={process.source.url} target="_blank" rel="noreferrer">
         Открыть документ · {process.source.location} ↗
       </a>
+      {process.source.corroboration && (
+        <p><a href={process.source.corroboration.url} target="_blank" rel="noreferrer">
+          {process.source.corroboration.label} ↗
+        </a></p>
+      )}
       <h3>Участники и роли</h3>
       <dl className="role-list">
         {process.links.map((l) => (

@@ -42,7 +42,7 @@ export default function TeacherMap({
                   aria-pressed={p.id === selected}
                   onClick={() => onProcess(p.id)}
                 >
-                  <small>{p.period}</small>
+                  <small>{p.period || 'Без даты'}</small>
                   <strong>{p.title}</strong>
                   <span>
                     {p.links

@@ -18,7 +18,11 @@
     "Assessment": "Контрольное мероприятие",
     "Document": "Документ",
     "Stage": "Этап работы",
-    "Resource": "Ресурс"
+    "Resource": "Ресурс",
+    "ElectiveSelection": "Выбор дисциплин",
+    "DisciplineList": "Перечень дисциплин",
+    "PracticeKind": "Вид практики",
+    "PracticeType": "Тип практики"
   },
   "modules": {
     "practice": {
@@ -61,6 +65,18 @@
           "type": "date",
           "predicate": "defendedOn",
           "actualEvent": true
+        },
+        "kind": {
+          "label": "Вид практики",
+          "type": "entity",
+          "class": "PracticeKind",
+          "predicate": "practiceKind"
+        },
+        "practiceType": {
+          "label": "Тип практики",
+          "type": "entity",
+          "class": "PracticeType",
+          "predicate": "practiceType"
         }
       },
       "rules": [
@@ -205,6 +221,18 @@
           "type": "entity",
           "class": "Assessment",
           "predicate": "hasAssessment"
+        },
+        "author": {
+          "label": "Разработчик программы",
+          "type": "entity",
+          "class": "Teacher",
+          "predicate": "programAuthor"
+        },
+        "examiner": {
+          "label": "Ответственный за аттестацию",
+          "type": "entity",
+          "class": "Teacher",
+          "predicate": "assessedBy"
         }
       },
       "rules": [
@@ -249,6 +277,12 @@
           "label": "Окончание поручения",
           "type": "date",
           "predicate": "endsOn"
+        },
+        "task": {
+          "label": "Порученная работа",
+          "type": "entity",
+          "class": "Task",
+          "predicate": "assignedTask"
         }
       },
       "rules": [
@@ -264,6 +298,51 @@
           "op": "lte",
           "left": "start",
           "right": "end"
+        }
+      ]
+    },
+    "electives": {
+      "label": "Выбор дисциплин",
+      "class": "ElectiveSelection",
+      "fields": {
+        "due": {
+          "label": "Срок подачи индивидуального плана",
+          "type": "date",
+          "predicate": "selectionDueOn"
+        },
+        "submitted": {
+          "label": "План подан",
+          "type": "date",
+          "predicate": "selectionSubmittedOn",
+          "actualEvent": true
+        },
+        "offered": {
+          "label": "Дисциплины блока (через ;)",
+          "type": "entity",
+          "class": "DisciplineList",
+          "predicate": "offeredOptions"
+        },
+        "ranked": {
+          "label": "Выбор в порядке приоритета (через ;)",
+          "type": "entity",
+          "class": "DisciplineList",
+          "predicate": "rankedOptions"
+        }
+      },
+      "rules": [
+        {
+          "id": "И1",
+          "title": "План подан в установленный срок",
+          "op": "lte",
+          "left": "submitted",
+          "right": "due"
+        },
+        {
+          "id": "И2",
+          "title": "Все дисциплины блока указаны по одному разу",
+          "op": "ranking",
+          "left": "ranked",
+          "right": "offered"
         }
       ]
     }

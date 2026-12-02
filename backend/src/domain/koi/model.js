@@ -105,6 +105,7 @@ function buildProcess(process, edits) {
     id: process.id,
     title: process.title,
     type: process.type,
+    ...(process.author && { author: process.author }),
     module: process.module,
     period: process.period,
     source: process.source,
